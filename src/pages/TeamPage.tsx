@@ -1,37 +1,77 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
-import { formatDate } from '@/lib/utils'
+import { formatDate, getLastLocalDateKeys, toLocalDateKey } from '@/lib/utils'
 import { getPresence } from '@/lib/presence'
 import { UserCheck } from 'lucide-react'
 import type { Profile, DailyLog, Task } from '@/types'
+
+function sortMembers(members: Profile[]): Profile[] {
+  return [...members].sort((a, b) => {
+    const aTime = a.last_seen_at ? new Date(a.last_seen_at).getTime() : 0
+    const bTime = b.last_seen_at ? new Date(b.last_seen_at).getTime() : 0
+    if (bTime !== aTime) return bTime - aTime
+    return a.full_name.localeCompare(b.full_name)
+  })
+}
 
 export default function TeamPage() {
   const [team, setTeam] = useState<Profile[]>([])
   const [logs, setLogs] = useState<DailyLog[]>([])
   const [tasks, setTasks] = useState<Task[]>([])
   const [loading, setLoading] = useState(true)
+  const [now, setNow] = useState(() => Date.now())
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = toLocalDateKey(new Date(now))
+  const last7 = getLastLocalDateKeys(7, new Date(now))
 
-  // Last 7 days
-  const last7 = Array.from({ length: 7 }, (_, i) => {
-    const d = new Date()
-    d.setDate(d.getDate() - i)
-    return d.toISOString().split('T')[0]
-  }).reverse()
+  const load = useCallback(async () => {
+    const oldestDate = getLastLocalDateKeys(7)[0]
+    const [{ data: t }, { data: l }, { data: tk }] = await Promise.all([
+      supabase.from('profiles').select('*').eq('is_active', true),
+      supabase.from('daily_logs').select('*').gte('date', oldestDate),
+      supabase.from('tasks').select('*').in('status', ['todo', 'in-progress', 'testing']),
+    ])
+    setTeam(sortMembers(t ?? []))
+    setLogs(l ?? [])
+    setTasks(tk ?? [])
+    setLoading(false)
+  }, [])
 
   useEffect(() => {
-    Promise.all([
-      supabase.from('profiles').select('*').eq('is_active', true),
-      supabase.from('daily_logs').select('*').gte('date', last7[0]),
-      supabase.from('tasks').select('*').in('status', ['todo', 'in-progress', 'testing']),
-    ]).then(([{ data: t }, { data: l }, { data: tk }]) => {
-      setTeam(t ?? [])
-      setLogs(l ?? [])
-      setTasks(tk ?? [])
-      setLoading(false)
-    })
-  }, [])
+    void load()
+
+    // Keep relative presence ("Online now", "Active 5m ago") fresh without reload
+    const clockTimer = setInterval(() => setNow(Date.now()), 30_000)
+    const pollTimer = setInterval(() => void load(), 60_000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        setNow(Date.now())
+        void load()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisible)
+
+    // Live updates when anyone signs in, sends a heartbeat, logs work, or updates a task
+    const channel = supabase
+      .channel('team-overview-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => {
+        void load()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'daily_logs' }, () => {
+        void load()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => {
+        void load()
+      })
+      .subscribe()
+
+    return () => {
+      clearInterval(clockTimer)
+      clearInterval(pollTimer)
+      document.removeEventListener('visibilitychange', onVisible)
+      void supabase.removeChannel(channel)
+    }
+  }, [load])
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" /></div>
 
@@ -46,11 +86,12 @@ export default function TeamPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {team.map(member => {
           const memberLogs = logs.filter(l => l.founder_id === member.id)
-          const todayLog = memberLogs.find(l => l.date === today)
-          const totalHoursWeek = memberLogs.reduce((s, l) => s + l.hours, 0)
+          const todayLogs = memberLogs.filter(l => l.date === today)
+          const todayHours = todayLogs.reduce((s, l) => s + Number(l.hours || 0), 0)
+          const totalHoursWeek = memberLogs.reduce((s, l) => s + Number(l.hours || 0), 0)
           const activeTasks = tasks.filter(t => t.assignee_id === member.id)
           const daysActive = new Set(memberLogs.map(l => l.date)).size
-          const presence = getPresence(member.last_seen_at)
+          const presence = getPresence(member.last_seen_at, now)
 
           return (
             <div key={member.id} className="card p-5">
@@ -68,8 +109,8 @@ export default function TeamPage() {
                   <h3 className="font-semibold text-ink">{member.full_name}</h3>
                   <p className="text-sm text-ink-soft">{member.phone ?? member.email}</p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className={`badge text-xs ${todayLog ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
-                      {todayLog ? '✓ Active today' : '○ No log today'}
+                    <span className={`badge text-xs ${todayLogs.length > 0 ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
+                      {todayLogs.length > 0 ? '✓ Active today' : '○ No log today'}
                     </span>
                     <span className={`badge text-xs ${presence.online ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
                       {presence.online ? '● Online now' : presence.label}
@@ -99,8 +140,9 @@ export default function TeamPage() {
                 <p className="text-xs text-ink-faint mb-2">Last 7 days</p>
                 <div className="flex gap-1">
                   {last7.map(date => {
-                    const dayLog = memberLogs.find(l => l.date === date)
-                    const hours = dayLog?.hours ?? 0
+                    const hours = memberLogs
+                      .filter(l => l.date === date)
+                      .reduce((s, l) => s + Number(l.hours || 0), 0)
                     const intensity = hours === 0 ? 'bg-cream-dark' : hours < 4 ? 'bg-brand-200' : hours < 8 ? 'bg-brand-400' : 'bg-brand-600'
                     return (
                       <div
@@ -118,10 +160,12 @@ export default function TeamPage() {
               </div>
 
               {/* Today's log */}
-              {todayLog && (
+              {todayLogs.length > 0 && (
                 <div className="mt-3 p-2 bg-green-50 rounded-lg">
-                  <p className="text-xs text-green-700 font-medium">Today: {todayLog.hours}h</p>
-                  <p className="text-xs text-green-600 mt-0.5 line-clamp-2">{todayLog.description}</p>
+                  <p className="text-xs text-green-700 font-medium">Today: {todayHours}h</p>
+                  <p className="text-xs text-green-600 mt-0.5 line-clamp-2">
+                    {todayLogs.map(l => l.description).join(' · ')}
+                  </p>
                 </div>
               )}
 
@@ -145,7 +189,7 @@ export default function TeamPage() {
       {team.length === 0 && (
         <div className="text-center py-16 text-ink-faint">
           <UserCheck className="w-10 h-10 mx-auto mb-2 opacity-30" />
-          <p>No team members yet. Everyone should sign up!</p>
+          <p>No active team members yet.</p>
         </div>
       )}
     </div>

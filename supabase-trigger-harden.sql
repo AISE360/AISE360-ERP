@@ -11,7 +11,6 @@ begin
       'zaidrocks2005@gmail.com',
       'mohammadsufiyansajan@gmail.com',
       'farooquegamings@gmail.com',
-      'abidtamboli71@gmail.com',
       'amathur0821@gmail.com'
     ) then 'founder' else 'employee' end
   )

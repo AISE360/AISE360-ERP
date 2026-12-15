@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/store/authStore'
-import { formatDate } from '@/lib/utils'
+import { formatDate, toLocalDateKey } from '@/lib/utils'
 import { Plus, BookOpen, X } from 'lucide-react'
 import type { DailyLog, Profile } from '@/types'
 
@@ -15,7 +15,7 @@ export default function DailyLogPage() {
   const [founderFilter, setFounderFilter] = useState('all')
   const [showForm, setShowForm] = useState(false)
   const [form, setForm] = useState({
-    date: new Date().toISOString().split('T')[0],
+    date: toLocalDateKey(),
     project_id: '',
     description: '',
     hours: '1',
@@ -48,7 +48,7 @@ export default function DailyLogPage() {
       hours: parseFloat(form.hours) || 1,
     })
     setShowForm(false)
-    setForm({ date: new Date().toISOString().split('T')[0], project_id: '', description: '', hours: '1' })
+    setForm({ date: toLocalDateKey(), project_id: '', description: '', hours: '1' })
     load()
     setSaving(false)
   }

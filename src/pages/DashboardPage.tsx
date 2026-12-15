@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Activity,
@@ -14,7 +14,7 @@ import {
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { supabase } from '@/lib/supabase'
 import { useAuthStore, useIsPrivileged } from '@/store/authStore'
-import { formatCurrency, formatDate, getPriorityColor } from '@/lib/utils'
+import { formatCurrency, formatDate, getPriorityColor, toLocalDateKey } from '@/lib/utils'
 import { getPresence } from '@/lib/presence'
 import AnimatedNumber from '@/components/ui/AnimatedNumber'
 import { RowsSkeleton, StatSkeleton } from '@/components/ui/Skeleton'
@@ -41,14 +41,26 @@ export default function DashboardPage() {
   } | null>(null)
   const [ideasCount, setIdeasCount] = useState<number>(0)
   const [loading, setLoading] = useState(true)
+  const [now, setNow] = useState(() => Date.now())
   const user = useAuthStore((s) => s.user)
   // Employees never see money on the dashboard (RLS also blocks the queries).
   const privileged = useIsPrivileged()
 
-  const today = new Date().toISOString().split('T')[0]
+  const today = toLocalDateKey(new Date(now))
+
+  const refreshTeamToday = useCallback(async () => {
+    const currentDay = toLocalDateKey()
+    const [{ data: logs }, { data: team }] = await Promise.all([
+      supabase.from('daily_logs').select('*, founder:profiles(*)').eq('date', currentDay),
+      supabase.from('profiles').select('*').eq('is_active', true),
+    ])
+    setTodayLogs((logs as any) ?? [])
+    setFounders(team ?? [])
+  }, [])
 
   useEffect(() => {
     async function load() {
+      const currentDay = toLocalDateKey()
       const [
         { data: proj },
         { data: logs },
@@ -59,7 +71,7 @@ export default function DashboardPage() {
         { count: ideasTotal },
       ] = await Promise.all([
         supabase.from('projects').select('*').order('created_at', { ascending: false }),
-        supabase.from('daily_logs').select('*, founder:profiles(*)').eq('date', today),
+        supabase.from('daily_logs').select('*, founder:profiles(*)').eq('date', currentDay),
         supabase
           .from('follow_ups')
           .select('*')
@@ -90,8 +102,35 @@ export default function DashboardPage() {
 
       setLoading(false)
     }
-    load()
-  }, [today])
+    void load()
+
+    const clockTimer = setInterval(() => setNow(Date.now()), 30_000)
+    const pollTimer = setInterval(() => void refreshTeamToday(), 60_000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        setNow(Date.now())
+        void refreshTeamToday()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisible)
+
+    const channel = supabase
+      .channel('dashboard-team-live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => {
+        void refreshTeamToday()
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'daily_logs' }, () => {
+        void refreshTeamToday()
+      })
+      .subscribe()
+
+    return () => {
+      clearInterval(clockTimer)
+      clearInterval(pollTimer)
+      document.removeEventListener('visibilitychange', onVisible)
+      void supabase.removeChannel(channel)
+    }
+  }, [refreshTeamToday])
 
   const activeProjects = projects.filter((p) => p.status === 'active').length
   const completedProjects = projects.filter((p) => p.status === 'completed').length
@@ -258,7 +297,7 @@ export default function DashboardPage() {
               {founders.map((founder) => {
                 const isLogged = loggedFounderIds.has(founder.id)
                 const log = todayLogs.find((l) => l.founder_id === founder.id)
-                const presence = getPresence(founder.last_seen_at)
+                const presence = getPresence(founder.last_seen_at, now)
                 return (
                   <div key={founder.id} className="flex items-start gap-2.5">
                     <div className="relative shrink-0">

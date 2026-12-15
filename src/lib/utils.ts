@@ -21,6 +21,23 @@ export function formatDate(date: string | Date): string {
   }).format(new Date(date))
 }
 
+/** Local calendar date in YYYY-MM-DD (avoids UTC day shift around midnight). */
+export function toLocalDateKey(date: Date = new Date()): string {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+/** Ordered YYYY-MM-DD keys for the last `count` local days ending today. */
+export function getLastLocalDateKeys(count: number, now: Date = new Date()): string[] {
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(now)
+    d.setDate(d.getDate() - (count - 1 - i))
+    return toLocalDateKey(d)
+  })
+}
+
 export function getDaysOverdue(dueDate: string): number {
   const due = new Date(dueDate)
   const today = new Date()

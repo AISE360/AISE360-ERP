@@ -49,7 +49,7 @@ export default function FinancePage() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900">Finance Overview</h1>
+      <h1 className="text-2xl font-bold text-ink">Finance Overview</h1>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -65,8 +65,8 @@ export default function FinancePage() {
                 <stat.icon className={`w-5 h-5 ${stat.color}`} />
               </div>
               <div>
-                <p className="text-xs text-gray-500">{stat.label}</p>
-                <p className="text-lg font-bold text-gray-900">{stat.value}</p>
+                <p className="text-xs text-ink-soft">{stat.label}</p>
+                <p className="text-lg font-bold text-ink">{stat.value}</p>
               </div>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function FinancePage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Project Finance Chart */}
         <div className="card p-5">
-          <h2 className="font-semibold text-gray-900 mb-4">Per Project Breakdown</h2>
+          <h2 className="font-semibold text-ink mb-4">Per Project Breakdown</h2>
           <ResponsiveContainer width="100%" height={250}>
             <BarChart data={projectFinance} barSize={16}>
               <XAxis dataKey="name" tick={{ fontSize: 11 }} />
@@ -92,7 +92,7 @@ export default function FinancePage() {
         {/* Expense by Category */}
         {pieData.length > 0 && (
           <div className="card p-5">
-            <h2 className="font-semibold text-gray-900 mb-4">Expenses by Category</h2>
+            <h2 className="font-semibold text-ink mb-4">Expenses by Category</h2>
             <ResponsiveContainer width="100%" height={250}>
               <PieChart>
                 <Pie data={pieData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={90} label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`} labelLine={false}>
@@ -108,33 +108,33 @@ export default function FinancePage() {
 
       {/* Project-by-Project Table */}
       <div className="card overflow-hidden">
-        <div className="px-5 py-4 border-b border-gray-200">
-          <h2 className="font-semibold text-gray-900">Project Finance Details</h2>
+        <div className="px-5 py-4 border-b border-ink/10">
+          <h2 className="font-semibold text-ink">Project Finance Details</h2>
         </div>
         <table className="w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-cream-dark/60 border-b border-ink/10">
             <tr>
               {['Project', 'Client', 'Budget', 'Received', 'Pending', 'Expenses', 'Net', 'Status'].map(h => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">{h}</th>
+                <th key={h} className="text-left px-4 py-3 text-xs font-medium text-ink-soft uppercase tracking-wide">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-ink/10">
             {projects.map(p => {
               const projExp = expenses.filter(e => e.project_id === p.id).reduce((s, e) => s + e.amount, 0)
               const net = (p.upfront_received ?? 0) - projExp
               const pending = (p.budget ?? 0) - (p.upfront_received ?? 0)
               return (
-                <tr key={p.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{p.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{(p.client as any)?.company_name ?? '—'}</td>
-                  <td className="px-4 py-3 text-sm text-gray-800">{formatCurrency(p.budget ?? 0)}</td>
+                <tr key={p.id} className="hover:bg-cream-dark/60">
+                  <td className="px-4 py-3 text-sm font-medium text-ink">{p.name}</td>
+                  <td className="px-4 py-3 text-sm text-ink-soft">{(p.client as any)?.company_name ?? '—'}</td>
+                  <td className="px-4 py-3 text-sm text-ink">{formatCurrency(p.budget ?? 0)}</td>
                   <td className="px-4 py-3 text-sm text-green-600 font-medium">{formatCurrency(p.upfront_received ?? 0)}</td>
                   <td className="px-4 py-3 text-sm text-yellow-600">{formatCurrency(pending)}</td>
                   <td className="px-4 py-3 text-sm text-red-600">{formatCurrency(projExp)}</td>
                   <td className={`px-4 py-3 text-sm font-semibold ${net >= 0 ? 'text-green-600' : 'text-red-600'}`}>{formatCurrency(net)}</td>
                   <td className="px-4 py-3">
-                    <span className={`badge text-xs ${p.status === 'completed' ? 'bg-blue-100 text-blue-700' : p.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                    <span className={`badge text-xs ${p.status === 'completed' ? 'bg-blue-100 text-blue-700' : p.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
                       {p.status}
                     </span>
                   </td>

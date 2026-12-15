@@ -56,16 +56,16 @@ export default function DeleteIdeaDialog({ idea, onClose, onDeleted }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 border border-gray-100 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 bg-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 border border-ink/10 animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div className="flex-1">
-            <h3 className="font-bold text-gray-900 text-base">Delete this idea?</h3>
-            <p className="text-xs text-gray-500 mt-1">
-              Are you sure you want to delete <span className="font-semibold text-gray-700">"{idea.title}"</span>?
+            <h3 className="font-bold text-ink text-base">Delete this idea?</h3>
+            <p className="text-xs text-ink-soft mt-1">
+              Are you sure you want to delete <span className="font-semibold text-ink-soft">"{idea.title}"</span>?
               This action cannot be undone and any attached screenshot will be permanently removed.
             </p>
           </div>

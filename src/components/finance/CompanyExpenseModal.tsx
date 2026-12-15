@@ -84,24 +84,24 @@ export default function CompanyExpenseModal({ expense, onClose, onSaved }: Props
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-ink/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-red-50 text-red-600 flex items-center justify-center">
               <Building2 className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-semibold text-gray-900 text-base">
+              <h2 className="font-semibold text-ink text-base">
                 {expense ? 'Edit Company Expense' : 'Add Company Expense'}
               </h2>
-              <p className="text-xs text-gray-500">General business overheads & operations</p>
+              <p className="text-xs text-ink-soft">General business overheads & operations</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -159,7 +159,7 @@ export default function CompanyExpenseModal({ expense, onClose, onSaved }: Props
           <div>
             <label className="label">Amount (₹) *</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">₹</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint text-sm">₹</span>
               <input
                 type="number"
                 min="0"

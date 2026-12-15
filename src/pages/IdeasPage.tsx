@@ -47,7 +47,7 @@ export default function IdeasPage() {
 
   // Filter & sort
   const filteredAndSortedIdeas = useMemo(() => {
-    let result = ideas.filter((idea) => {
+    const result = ideas.filter((idea) => {
       const term = search.toLowerCase().trim()
       if (!term) return true
       const matchTitle = idea.title.toLowerCase().includes(term)
@@ -78,12 +78,12 @@ export default function IdeasPage() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">💡</span>
-            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Ideas</h1>
+            <h1 className="text-2xl font-bold text-ink tracking-tight">Ideas</h1>
             <span className="ml-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200/60">
               {ideas.length} {ideas.length === 1 ? 'idea' : 'ideas'}
             </span>
           </div>
-          <p className="text-gray-500 text-sm mt-1">
+          <p className="text-ink-soft text-sm mt-1">
             Capture ideas before they get forgotten.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function IdeasPage() {
       <div className="flex flex-col sm:flex-row gap-3">
         {/* Search */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
           <input
             type="text"
             className="input pl-9 text-sm"
@@ -112,7 +112,7 @@ export default function IdeasPage() {
 
         {/* Sort */}
         <div className="relative sm:w-48 shrink-0">
-          <ArrowUpDown className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
+          <ArrowUpDown className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink-faint pointer-events-none" />
           <select
             className="input pl-8 text-xs font-medium cursor-pointer"
             value={sortBy}
@@ -129,7 +129,7 @@ export default function IdeasPage() {
       {loading ? (
         <div className="flex flex-col items-center justify-center h-64 gap-3">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" />
-          <p className="text-xs text-gray-400">Loading ideas vault...</p>
+          <p className="text-xs text-ink-faint">Loading ideas vault...</p>
         </div>
       ) : ideas.length === 0 ? (
         /* Zero State (No ideas recorded at all) */
@@ -137,8 +137,8 @@ export default function IdeasPage() {
           <div className="w-16 h-16 rounded-2xl bg-amber-50 border border-amber-200/60 flex items-center justify-center mx-auto mb-4 text-2xl shadow-xs">
             💡
           </div>
-          <h3 className="text-lg font-bold text-gray-900">No ideas yet</h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto mt-1 mb-6">
+          <h3 className="text-lg font-bold text-ink">No ideas yet</h3>
+          <p className="text-xs text-ink-soft max-w-sm mx-auto mt-1 mb-6">
             Capture your first SaaS or business idea before you forget it.
           </p>
           <button
@@ -150,9 +150,9 @@ export default function IdeasPage() {
         </div>
       ) : filteredAndSortedIdeas.length === 0 ? (
         /* Filtered Empty State */
-        <div className="bg-white rounded-2xl border border-gray-200 p-10 text-center max-w-md mx-auto">
-          <p className="text-sm font-semibold text-gray-800">No matching ideas</p>
-          <p className="text-xs text-gray-500 mt-1">
+        <div className="bg-white rounded-2xl border border-ink/10 p-10 text-center max-w-md mx-auto">
+          <p className="text-sm font-semibold text-ink">No matching ideas</p>
+          <p className="text-xs text-ink-soft mt-1">
             No ideas found matching "{search}". Try searching for something else.
           </p>
           <button
@@ -171,11 +171,11 @@ export default function IdeasPage() {
               <div
                 key={idea.id}
                 onClick={() => setViewingIdea(idea)}
-                className="card group cursor-pointer overflow-hidden flex flex-col h-full hover:shadow-md hover:border-brand-300/80 transition-all duration-200"
+                className="card group cursor-pointer overflow-hidden flex flex-col h-full hover:border-brand-300/80 transition-all duration-200"
               >
                 {/* Card Top: Image or Clean Default Graphic */}
                 {idea.image_url ? (
-                  <div className="h-44 w-full overflow-hidden bg-gray-100 relative border-b border-gray-100">
+                  <div className="h-44 w-full overflow-hidden bg-cream-dark relative border-b border-ink/10">
                     <img
                       src={idea.image_url}
                       alt={idea.title}
@@ -184,11 +184,11 @@ export default function IdeasPage() {
                     />
                   </div>
                 ) : (
-                  <div className="h-28 w-full bg-gradient-to-br from-amber-50 via-orange-50/40 to-slate-50 border-b border-gray-100 flex items-center justify-between px-5 relative overflow-hidden">
+                  <div className="h-28 w-full bg-gradient-to-br from-amber-50 via-orange-50/40 to-slate-50 border-b border-ink/10 flex items-center justify-between px-5 relative overflow-hidden">
                     <div className="w-10 h-10 rounded-xl bg-white/90 border border-amber-200/60 shadow-xs flex items-center justify-center text-lg">
                       💡
                     </div>
-                    <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-700/80 uppercase tracking-wider bg-white/70 backdrop-blur-xs px-2.5 py-1 rounded-full border border-amber-100">
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-amber-700/80 uppercase tracking-wider bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-amber-100">
                       <Sparkles className="w-3 h-3 text-amber-500" />
                       Concept
                     </div>
@@ -198,31 +198,31 @@ export default function IdeasPage() {
                 {/* Card Body */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base leading-snug group-hover:text-brand-700 transition-colors line-clamp-2">
+                    <h3 className="font-bold text-ink text-base leading-snug group-hover:text-brand-700 transition-colors line-clamp-2">
                       {idea.title}
                     </h3>
                     {idea.description ? (
-                      <p className="text-xs text-gray-600 mt-2 line-clamp-3 leading-relaxed">
+                      <p className="text-xs text-ink-soft mt-2 line-clamp-3 leading-relaxed">
                         {idea.description}
                       </p>
                     ) : (
-                      <p className="text-xs italic text-gray-400 mt-2">
+                      <p className="text-xs italic text-ink-faint mt-2">
                         Quick note idea without description.
                       </p>
                     )}
                   </div>
 
                   {/* Card Footer: Creator & Date */}
-                  <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+                  <div className="mt-5 pt-3 border-t border-ink/10 flex items-center justify-between text-xs text-ink-soft">
                     <div className="flex items-center gap-2 min-w-0">
                       <div className="w-6 h-6 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0">
                         {getInitials(creatorName)}
                       </div>
-                      <span className="truncate text-gray-700 font-medium text-[11px]">
+                      <span className="truncate text-ink-soft font-medium text-[11px]">
                         Added by {creatorName}
                       </span>
                     </div>
-                    <span className="text-[11px] text-gray-400 shrink-0 font-medium">
+                    <span className="text-[11px] text-ink-faint shrink-0 font-medium">
                       {formatDate(idea.created_at)}
                     </span>
                   </div>

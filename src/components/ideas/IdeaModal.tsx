@@ -184,17 +184,17 @@ export default function IdeaModal({ idea, onClose, onSaved }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-gray-100 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 bg-ink/45 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto border border-ink/10 animate-in fade-in zoom-in-95 duration-200">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-sm z-10">
+        <div className="flex items-center justify-between p-5 border-b border-ink/10 sticky top-0 bg-white/95 backdrop-blur-sm z-10">
           <div className="flex items-center gap-2.5">
             <span className="text-xl">💡</span>
             <div>
-              <h2 className="font-bold text-gray-900 text-base">
+              <h2 className="font-bold text-ink text-base">
                 {idea ? 'Edit Idea' : 'Capture New Idea'}
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-soft">
                 {idea ? 'Update idea details or screenshot' : 'Quickly record an idea before you forget it'}
               </p>
             </div>
@@ -202,7 +202,7 @@ export default function IdeaModal({ idea, onClose, onSaved }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -249,17 +249,17 @@ export default function IdeaModal({ idea, onClose, onSaved }: Props) {
             <label className="label">Concept Image / Screenshot (optional)</label>
 
             {imagePreview ? (
-              <div className="relative rounded-xl border border-gray-200 overflow-hidden bg-gray-50 group">
+              <div className="relative rounded-xl border border-ink/10 overflow-hidden bg-cream-dark/60 group">
                 <img
                   src={imagePreview}
                   alt="Idea preview"
                   className="w-full h-48 object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
+                <div className="absolute inset-0 bg-ink/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-3">
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="px-3 py-1.5 bg-white text-gray-800 rounded-lg text-xs font-medium shadow-sm hover:bg-gray-50 transition-colors"
+                    className="px-3 py-1.5 bg-white text-ink rounded-lg text-xs font-medium shadow-sm hover:bg-cream-dark/60 transition-colors"
                   >
                     Change Image
                   </button>
@@ -281,16 +281,16 @@ export default function IdeaModal({ idea, onClose, onSaved }: Props) {
                 className={`border-2 border-dashed rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer transition-colors ${
                   isDragging
                     ? 'border-brand-500 bg-brand-50/50'
-                    : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50/60'
+                    : 'border-ink/10 hover:border-gray-300 hover:bg-cream-dark/60/60'
                 }`}
               >
                 <div className="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center text-brand-600 mb-2">
                   <UploadCloud className="w-5 h-5" />
                 </div>
-                <p className="text-xs font-medium text-gray-700 text-center">
+                <p className="text-xs font-medium text-ink-soft text-center">
                   <span className="text-brand-600 hover:underline">Click to upload</span> or drag and drop
                 </p>
-                <p className="text-[11px] text-gray-400 mt-1">
+                <p className="text-[11px] text-ink-faint mt-1">
                   PNG, JPG, or WEBP (Max 5MB)
                 </p>
               </div>
@@ -306,7 +306,7 @@ export default function IdeaModal({ idea, onClose, onSaved }: Props) {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-gray-100">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-ink/10">
             <button
               type="button"
               onClick={onClose}

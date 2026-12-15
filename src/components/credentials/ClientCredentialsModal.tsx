@@ -123,25 +123,25 @@ export default function ClientCredentialsModal({
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-gray-100 animate-scale-in flex flex-col max-h-[85vh]">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm animate-fade-in">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-ink/10 animate-scale-in flex flex-col max-h-[85vh]">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-slate-50 via-white to-brand-50/30 shrink-0">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10 bg-gradient-to-r from-slate-50 via-white to-brand-50/30 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20 shrink-0">
                 <Lock className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-bold text-gray-900 truncate">
+                  <h2 className="text-base font-bold text-ink truncate">
                     {client.company_name}
                   </h2>
                   <span className="badge bg-brand-50 text-brand-700 border border-brand-200 shrink-0">
                     🔐 Vault
                   </span>
                 </div>
-                <p className="text-xs text-gray-500 flex items-center gap-1.5 mt-0.5">
-                  <Building2 className="w-3.5 h-3.5 text-gray-400" />
+                <p className="text-xs text-ink-soft flex items-center gap-1.5 mt-0.5">
+                  <Building2 className="w-3.5 h-3.5 text-ink-faint" />
                   {client.contact_person} • {credentials.length}{' '}
                   {credentials.length === 1 ? 'Credential' : 'Credentials'}
                 </p>
@@ -159,7 +159,7 @@ export default function ClientCredentialsModal({
               </button>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+                className="p-1.5 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -169,17 +169,17 @@ export default function ClientCredentialsModal({
           {/* Body */}
           <div className="flex-1 overflow-y-auto p-6 space-y-3">
             {loading ? (
-              <div className="py-16 flex flex-col items-center justify-center gap-3 text-gray-400">
+              <div className="py-16 flex flex-col items-center justify-center gap-3 text-ink-faint">
                 <Loader2 className="w-8 h-8 animate-spin text-brand-600" />
                 <p className="text-xs font-medium">Loading credentials...</p>
               </div>
             ) : credentials.length === 0 ? (
-              <div className="text-center py-16 px-4 bg-gray-50/70 rounded-2xl border border-dashed border-gray-200">
+              <div className="text-center py-16 px-4 bg-cream-dark/60/70 rounded-2xl border border-dashed border-ink/10">
                 <KeyRound className="w-10 h-10 mx-auto mb-2 text-gray-300" />
-                <h4 className="text-sm font-semibold text-gray-700">
+                <h4 className="text-sm font-semibold text-ink-soft">
                   No Credentials Stored Yet
                 </h4>
-                <p className="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
+                <p className="text-xs text-ink-soft mt-1 max-w-sm mx-auto">
                   Keep Supabase, Gmail, hosting, and API logins for {client.company_name} in this
                   secure zero-leak vault.
                 </p>
@@ -203,7 +203,7 @@ export default function ClientCredentialsModal({
                 return (
                   <div
                     key={cred.id}
-                    className="p-4 rounded-xl border border-gray-200 bg-white hover:border-gray-300 transition-all shadow-xs space-y-3"
+                    className="p-4 rounded-xl border border-ink/10 bg-white hover:border-gray-300 transition-all shadow-xs space-y-3"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -212,7 +212,7 @@ export default function ClientCredentialsModal({
                         >
                           {cred.service_name}
                         </span>
-                        <span className="text-[11px] text-gray-400 font-medium truncate">
+                        <span className="text-[11px] text-ink-faint font-medium truncate">
                           {cred.service_category}
                         </span>
                       </div>
@@ -225,7 +225,7 @@ export default function ClientCredentialsModal({
                             }
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
+                            className="p-1.5 text-ink-faint hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-colors"
                             title="Open Login Console"
                           >
                             <ExternalLink className="w-4 h-4" />
@@ -236,14 +236,14 @@ export default function ClientCredentialsModal({
                             setSelectedCredential(cred)
                             setShowEditModal(true)
                           }}
-                          className="p-1.5 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                          className="p-1.5 text-ink-faint hover:text-ink-soft hover:bg-cream-dark rounded-lg transition-colors"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(cred.id)}
-                          className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          className="p-1.5 text-ink-faint hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -252,19 +252,19 @@ export default function ClientCredentialsModal({
                     </div>
 
                     {/* Username & Password */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-gray-50/80 p-2.5 rounded-lg text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-cream-dark/60/80 p-2.5 rounded-lg text-xs">
                       <div>
-                        <span className="text-[10px] uppercase font-semibold text-gray-400 block mb-0.5">
+                        <span className="text-[10px] uppercase font-semibold text-ink-faint block mb-0.5">
                           Username / Email
                         </span>
-                        <span className="font-mono text-gray-900 font-medium select-all truncate block">
+                        <span className="font-mono text-ink font-medium select-all truncate block">
                           {cred.username_email}
                         </span>
                       </div>
 
                       <div>
                         <div className="flex items-center justify-between mb-0.5">
-                          <span className="text-[10px] uppercase font-semibold text-gray-400">
+                          <span className="text-[10px] uppercase font-semibold text-ink-faint">
                             Password
                           </span>
                           {isRevealed && (
@@ -274,7 +274,7 @@ export default function ClientCredentialsModal({
                           )}
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-mono text-gray-900 font-medium tracking-wider select-all truncate">
+                          <span className="font-mono text-ink font-medium tracking-wider select-all truncate">
                             {isDecrypting
                               ? 'Decrypting...'
                               : isRevealed
@@ -284,7 +284,7 @@ export default function ClientCredentialsModal({
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               onClick={() => toggleReveal(cred)}
-                              className="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-200/60 rounded transition-colors"
+                              className="p-1 text-ink-faint hover:text-ink-soft hover:bg-ink/10/60 rounded transition-colors"
                               title={isRevealed ? 'Hide' : 'Reveal'}
                             >
                               {isRevealed ? (
@@ -295,7 +295,7 @@ export default function ClientCredentialsModal({
                             </button>
                             <button
                               onClick={() => handleCopyPassword(cred)}
-                              className="p-1 text-gray-400 hover:text-brand-600 hover:bg-brand-50 rounded transition-colors"
+                              className="p-1 text-ink-faint hover:text-brand-600 hover:bg-brand-50 rounded transition-colors"
                               title="Copy Password"
                             >
                               {isCopied ? (
@@ -311,7 +311,7 @@ export default function ClientCredentialsModal({
 
                     {/* Notes if any */}
                     {cred.notes && (
-                      <p className="text-[11px] text-gray-600 bg-amber-50/50 border border-amber-100/80 rounded-md p-2">
+                      <p className="text-[11px] text-ink-soft bg-amber-50/50 border border-amber-100/80 rounded-md p-2">
                         <span className="font-semibold text-amber-900">Note: </span>
                         {cred.notes}
                       </p>
@@ -323,10 +323,10 @@ export default function ClientCredentialsModal({
           </div>
 
           {/* Footer badge */}
-          <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500 shrink-0">
+          <div className="px-6 py-3 bg-cream-dark/60 border-t border-ink/10 flex items-center justify-between text-xs text-ink-soft shrink-0">
             <div className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span className="text-[11px] font-medium text-gray-600">
+              <span className="text-[11px] font-medium text-ink-soft">
                 Protected with Web Crypto AES-256-GCM
               </span>
             </div>

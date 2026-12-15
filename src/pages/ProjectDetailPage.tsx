@@ -42,7 +42,7 @@ export default function ProjectDetailPage() {
   useEffect(() => { load() }, [id])
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" /></div>
-  if (!project) return <div className="text-center py-16 text-gray-400">Project not found</div>
+  if (!project) return <div className="text-center py-16 text-ink-faint">Project not found</div>
 
   const totalExpenses = expenses.reduce((s, e) => s + e.amount, 0)
   const balance = (project.upfront_received ?? 0) - totalExpenses
@@ -58,13 +58,13 @@ export default function ProjectDetailPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex items-center gap-3">
-        <Link to="/projects" className="text-gray-400 hover:text-gray-600">
+        <Link to="/projects" className="text-ink-faint hover:text-ink-soft">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-gray-900">{project.name ?? (project as any).title}</h1>
+          <h1 className="text-2xl font-bold text-ink">{project.name ?? (project as any).title}</h1>
           {(project.client as Client)?.company_name && (
-            <p className="text-gray-500 text-sm">{(project.client as Client).company_name}</p>
+            <p className="text-ink-soft text-sm">{(project.client as Client).company_name}</p>
           )}
         </div>
         <div className="flex gap-2">
@@ -80,13 +80,13 @@ export default function ProjectDetailPage() {
       {privileged && (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Budget', value: formatCurrency(project.budget ?? 0), color: 'text-gray-900' },
+          { label: 'Total Budget', value: formatCurrency(project.budget ?? 0), color: 'text-ink' },
           { label: 'Received', value: formatCurrency(project.upfront_received ?? 0), color: 'text-green-600' },
           { label: 'Pending from Client', value: formatCurrency(pendingFromClient), color: 'text-yellow-600' },
           { label: 'Cash in Hand', value: formatCurrency(balance), color: balance >= 0 ? 'text-green-600' : 'text-red-600' },
         ].map(item => (
           <div key={item.label} className="card p-4">
-            <p className="text-xs text-gray-500 mb-1">{item.label}</p>
+            <p className="text-xs text-ink-soft mb-1">{item.label}</p>
             <p className={`text-xl font-bold ${item.color}`}>{item.value}</p>
           </div>
         ))}
@@ -95,13 +95,13 @@ export default function ProjectDetailPage() {
 
       {project.description && (
         <div className="card p-5">
-          <p className="text-sm text-gray-600">{project.description}</p>
-          <div className="flex gap-6 mt-3 text-xs text-gray-500">
+          <p className="text-sm text-ink-soft">{project.description}</p>
+          <div className="flex gap-6 mt-3 text-xs text-ink-soft">
             {project.deadline && <span>📅 Deadline: {formatDate(project.deadline)}</span>}
             <span>📊 Progress: {project.progress ?? 0}%</span>
           </div>
           {(project.progress ?? 0) > 0 && (
-            <div className="mt-2 h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div className="mt-2 h-2 bg-ink/10 rounded-full overflow-hidden">
               <div className="h-full bg-brand-600 rounded-full transition-all" style={{ width: `${project.progress}%` }} />
             </div>
           )}
@@ -112,7 +112,7 @@ export default function ProjectDetailPage() {
         {/* Tasks */}
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-gray-900">Tasks ({tasks.length})</h2>
+            <h2 className="font-semibold text-ink">Tasks ({tasks.length})</h2>
             <button onClick={() => setShowTaskModal(true)} className="btn-primary text-sm flex items-center gap-1">
               <Plus className="w-3.5 h-3.5" /> Add
             </button>
@@ -121,17 +121,17 @@ export default function ProjectDetailPage() {
             {(['todo', 'in-progress', 'testing', 'done'] as const).map(status => (
               tasksByStatus[status].length > 0 && (
                 <div key={status}>
-                  <p className="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">{status}</p>
+                  <p className="text-xs font-medium text-ink-faint uppercase tracking-wide mb-1">{status}</p>
                   {tasksByStatus[status].map(task => (
-                    <div key={task.id} className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-gray-50">
-                      <p className="text-sm text-gray-800 truncate flex-1">{task.title}</p>
+                    <div key={task.id} className="flex items-center justify-between py-2 px-3 rounded-lg hover:bg-cream-dark/60">
+                      <p className="text-sm text-ink truncate flex-1">{task.title}</p>
                       <span className={`badge ml-2 ${getPriorityColor(task.priority)}`}>{task.priority}</span>
                     </div>
                   ))}
                 </div>
               )
             ))}
-            {tasks.length === 0 && <p className="text-sm text-gray-400">No tasks yet</p>}
+            {tasks.length === 0 && <p className="text-sm text-ink-faint">No tasks yet</p>}
           </div>
         </div>
 
@@ -141,7 +141,7 @@ export default function ProjectDetailPage() {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <IndianRupee className="w-4 h-4 text-red-500" />
-              <h2 className="font-semibold text-gray-900">Expenses ({formatCurrency(totalExpenses)})</h2>
+              <h2 className="font-semibold text-ink">Expenses ({formatCurrency(totalExpenses)})</h2>
             </div>
             <Link to="/expenses" className="text-xs text-brand-600 hover:underline">Manage</Link>
           </div>
@@ -149,13 +149,13 @@ export default function ProjectDetailPage() {
             {expenses.slice(0, 8).map(exp => (
               <div key={exp.id} className="flex items-center justify-between py-1.5">
                 <div>
-                  <p className="text-sm text-gray-800">{exp.description}</p>
-                  <p className="text-xs text-gray-500">{exp.category} · {formatDate(exp.date)}</p>
+                  <p className="text-sm text-ink">{exp.description}</p>
+                  <p className="text-xs text-ink-soft">{exp.category} · {formatDate(exp.date)}</p>
                 </div>
                 <p className="text-sm font-medium text-red-600 ml-3">{formatCurrency(exp.amount)}</p>
               </div>
             ))}
-            {expenses.length === 0 && <p className="text-sm text-gray-400">No expenses logged</p>}
+            {expenses.length === 0 && <p className="text-sm text-ink-faint">No expenses logged</p>}
           </div>
         </div>
         )}
@@ -167,7 +167,7 @@ export default function ProjectDetailPage() {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Calculator className="w-4 h-4 text-brand-600" />
-            <h2 className="font-semibold text-gray-900">
+            <h2 className="font-semibold text-ink">
               Financial Performance Services ({financialEntries.length})
             </h2>
           </div>
@@ -188,13 +188,13 @@ export default function ProjectDetailPage() {
         </div>
 
         {financialEntries.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">
+          <p className="text-sm text-ink-faint py-4 text-center">
             No service financial entries linked to this project yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold">
+              <thead className="bg-cream-dark/60 border-b border-ink/10 text-ink-soft uppercase tracking-wider font-semibold">
                 <tr>
                   <th className="px-3 py-2">Date</th>
                   <th className="px-3 py-2">Service</th>
@@ -206,22 +206,22 @@ export default function ProjectDetailPage() {
                   <th className="px-3 py-2">Remarks</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ink/10">
                 {financialEntries.map(fe => {
                   const bal = Math.max(0, Number(fe.charged_amount) - Number(fe.advance_amount))
                   const prof = Number(fe.charged_amount) - Number(fe.expense_amount)
                   return (
-                    <tr key={fe.id} className="hover:bg-gray-50">
-                      <td className="px-3 py-2 text-gray-500">{formatDate(fe.entry_date)}</td>
-                      <td className="px-3 py-2 font-medium text-gray-900">{fe.service_name}</td>
+                    <tr key={fe.id} className="hover:bg-cream-dark/60">
+                      <td className="px-3 py-2 text-ink-soft">{formatDate(fe.entry_date)}</td>
+                      <td className="px-3 py-2 font-medium text-ink">{fe.service_name}</td>
                       <td className="px-3 py-2 text-right text-rose-600 font-mono">{formatCurrency(fe.expense_amount)}</td>
-                      <td className="px-3 py-2 text-right text-gray-900 font-mono font-semibold">{formatCurrency(fe.charged_amount)}</td>
+                      <td className="px-3 py-2 text-right text-ink font-mono font-semibold">{formatCurrency(fe.charged_amount)}</td>
                       <td className="px-3 py-2 text-right text-green-600 font-mono">{formatCurrency(fe.advance_amount)}</td>
                       <td className="px-3 py-2 text-right text-amber-600 font-mono">{formatCurrency(bal)}</td>
                       <td className={`px-3 py-2 text-right font-mono font-semibold ${prof >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
                         {formatCurrency(prof)}
                       </td>
-                      <td className="px-3 py-2 text-gray-500 max-w-xs truncate">{fe.remarks || '—'}</td>
+                      <td className="px-3 py-2 text-ink-soft max-w-xs truncate">{fe.remarks || '—'}</td>
                     </tr>
                   )
                 })}

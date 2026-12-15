@@ -188,7 +188,7 @@ export default function FollowUpsPage() {
     'next-phase': 'bg-purple-100 text-purple-700',
     payment: 'bg-green-100 text-green-700',
     review: 'bg-yellow-100 text-yellow-700',
-    other: 'bg-gray-100 text-gray-700',
+    other: 'bg-cream-dark text-ink-soft',
   }
 
   if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" /></div>
@@ -198,7 +198,7 @@ export default function FollowUpsPage() {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <Bell className="w-5 h-5 text-brand-600" />
-          <h1 className="text-2xl font-bold text-gray-900">Follow-Ups</h1>
+          <h1 className="text-2xl font-bold text-ink">Follow-Ups</h1>
         </div>
         <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Follow-Up
@@ -210,24 +210,24 @@ export default function FollowUpsPage() {
           <button
             key={f}
             onClick={() => setDoneFilter(f)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${doneFilter === f ? 'bg-brand-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${doneFilter === f ? 'bg-brand-600 text-white' : 'bg-white border border-ink/10 text-ink-soft hover:bg-cream-dark/60'}`}
           >
             {f.charAt(0).toUpperCase() + f.slice(1)}
           </button>
         ))}
-        <span className="ml-auto text-sm text-gray-500">
+        <span className="ml-auto text-sm text-ink-soft">
           {followUps.filter(f => !f.is_done).length} pending
         </span>
       </div>
 
       {/* Category filter */}
       <div className="flex gap-1.5 flex-wrap items-center">
-        <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mr-1">Category:</span>
-        <button onClick={() => setTypeFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${typeFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+        <span className="text-[11px] font-bold text-ink-faint uppercase tracking-wide mr-1">Category:</span>
+        <button onClick={() => setTypeFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${typeFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
           All ({counts.all ?? 0})
         </button>
         {TYPES.map((t) => (
-          <button key={t} onClick={() => setTypeFilter(typeFilter === t ? 'all' : t)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${typeFilter === t ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+          <button key={t} onClick={() => setTypeFilter(typeFilter === t ? 'all' : t)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${typeFilter === t ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
             {t} ({counts[t] ?? 0})
           </button>
         ))}
@@ -236,11 +236,11 @@ export default function FollowUpsPage() {
 
       {/* Bulk bar */}
       <div className="card p-3 flex items-center gap-2 flex-wrap">
-        <button onClick={toggleAll} className="flex items-center gap-1.5 text-xs font-semibold text-gray-700 hover:text-gray-900">
-          {allChecked ? <CheckSquare className="w-4 h-4 text-brand-600" /> : <Square className="w-4 h-4 text-gray-400" />}
+        <button onClick={toggleAll} className="flex items-center gap-1.5 text-xs font-semibold text-ink-soft hover:text-ink">
+          {allChecked ? <CheckSquare className="w-4 h-4 text-brand-600" /> : <Square className="w-4 h-4 text-ink-faint" />}
           {allChecked ? 'Deselect all' : `Select all (${filtered.length})`}
         </button>
-        <span className="text-xs text-gray-400">{selected.size} selected</span>
+        <span className="text-xs text-ink-faint">{selected.size} selected</span>
         <button onClick={sendBulk} disabled={sending || selected.size === 0} className="btn-primary text-xs ml-auto flex items-center gap-1.5 disabled:opacity-40">
           {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
           {sending ? 'Sending...' : `Send mail to selected (${selected.size})`}
@@ -250,8 +250,8 @@ export default function FollowUpsPage() {
       {result && (
         <div className="card p-3 border-green-200 bg-green-50/60 flex items-center gap-2">
           <CheckCircle className="w-4 h-4 text-green-600 shrink-0" />
-          <p className="text-xs font-medium text-gray-800">{result}</p>
-          <button onClick={() => setResult(null)} className="ml-auto text-gray-400 hover:text-gray-600"><X className="w-4 h-4" /></button>
+          <p className="text-xs font-medium text-ink">{result}</p>
+          <button onClick={() => setResult(null)} className="ml-auto text-ink-faint hover:text-ink-soft"><X className="w-4 h-4" /></button>
         </div>
       )}
 
@@ -259,7 +259,7 @@ export default function FollowUpsPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold">New Follow-Up</h2>
-            <button onClick={() => setShowForm(false)}><X className="w-4 h-4 text-gray-400" /></button>
+            <button onClick={() => setShowForm(false)}><X className="w-4 h-4 text-ink-faint" /></button>
           </div>
           <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
@@ -322,7 +322,7 @@ export default function FollowUpsPage() {
               <label className="label">Notes (expiry stays in its own field — notes are just extra info)</label>
               <textarea className="input" rows={2} value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} placeholder="e.g. Standard Business Email, 2 mailboxes" />
             </div>
-            <label className="col-span-2 flex items-center gap-2 text-xs text-gray-600 cursor-pointer">
+            <label className="col-span-2 flex items-center gap-2 text-xs text-ink-soft cursor-pointer">
               <input type="checkbox" checked={form.auto_remind} onChange={e => setForm({ ...form, auto_remind: e.target.checked })} className="accent-brand-600" />
               Auto-send 30-day reminder mail to client (daily cron)
             </label>
@@ -343,7 +343,7 @@ export default function FollowUpsPage() {
           const busy = sendingId === fu.id
           return (
             <div key={fu.id} className={`card p-4 flex items-start gap-3 ${fu.is_done ? 'opacity-60' : ''} ${checked ? '!border-brand-400' : ''}`}>
-              <button onClick={() => toggleOne(fu.id)} className="shrink-0 mt-1 text-gray-400 hover:text-brand-600" title="Select for bulk mail">
+              <button onClick={() => toggleOne(fu.id)} className="shrink-0 mt-1 text-ink-faint hover:text-brand-600" title="Select for bulk mail">
                 {checked ? <CheckSquare className="w-5 h-5 text-brand-600" /> : <Square className="w-5 h-5" />}
               </button>
               <button
@@ -355,23 +355,23 @@ export default function FollowUpsPage() {
               </button>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className={`text-sm font-medium ${fu.is_done ? 'line-through text-gray-400' : 'text-gray-900'}`}>{fu.title}</p>
+                  <p className={`text-sm font-medium ${fu.is_done ? 'line-through text-ink-faint' : 'text-ink'}`}>{fu.title}</p>
                   <span className={`badge ${TYPE_COLORS[fu.type]}`}>{fu.type}</span>
                   {fu.expiry_date && <span className="badge bg-orange-100 text-orange-800">Expires {formatDate(fu.expiry_date)}</span>}
                   {overdue > 0 && <span className="badge bg-red-100 text-red-700">{overdue}d overdue</span>}
                 </div>
-                <div className="flex gap-4 mt-1 text-xs text-gray-500 flex-wrap">
+                <div className="flex gap-4 mt-1 text-xs text-ink-soft flex-wrap">
                   <span>⏰ Reminder {formatDate(fu.due_date)}</span>
                   {(fu as any).project && <span>📁 {(fu as any).project.name || (fu as any).project.title}</span>}
                   {(fu as any).assigned_user && <span>👤 {(fu as any).assigned_user.full_name}</span>}
                 </div>
                 {(fu.client_email || fu.client_name) && (
-                  <p className="text-xs text-gray-600 mt-1 truncate" title={fu.client_email ?? ''}>
+                  <p className="text-xs text-ink-soft mt-1 truncate" title={fu.client_email ?? ''}>
                     ✉️ {fu.client_name ? `${fu.client_name} · ` : ''}{fu.client_email ?? 'no email'}
-                    {fu.remind_count ? <span className="text-gray-400"> · sent {fu.remind_count}×{fu.last_reminded_at ? ` · last ${formatDate(fu.last_reminded_at)}` : ''}</span> : null}
+                    {fu.remind_count ? <span className="text-ink-faint"> · sent {fu.remind_count}×{fu.last_reminded_at ? ` · last ${formatDate(fu.last_reminded_at)}` : ''}</span> : null}
                   </p>
                 )}
-                {fu.description && <p className="text-xs text-gray-500 mt-1">📝 {fu.description}</p>}
+                {fu.description && <p className="text-xs text-ink-soft mt-1">📝 {fu.description}</p>}
               </div>
               <div className="flex flex-col gap-1.5 shrink-0">
                 <button
@@ -388,7 +388,7 @@ export default function FollowUpsPage() {
           )
         })}
         {filtered.length === 0 && (
-          <div className="text-center py-16 text-gray-400">
+          <div className="text-center py-16 text-ink-faint">
             <Bell className="w-10 h-10 mx-auto mb-2 opacity-30" />
             <p>No follow-ups {doneFilter === 'pending' ? 'pending' : ''}</p>
           </div>

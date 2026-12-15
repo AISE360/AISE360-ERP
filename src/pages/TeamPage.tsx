@@ -39,7 +39,7 @@ export default function TeamPage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex items-center gap-2">
         <UserCheck className="w-5 h-5 text-brand-600" />
-        <h1 className="text-2xl font-bold text-gray-900">Team Overview</h1>
+        <h1 className="text-2xl font-bold text-ink">Team Overview</h1>
       </div>
 
       {/* Founder Cards */}
@@ -65,13 +65,13 @@ export default function TeamPage() {
                   />
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900">{member.full_name}</h3>
-                  <p className="text-sm text-gray-500">{member.phone ?? member.email}</p>
+                  <h3 className="font-semibold text-ink">{member.full_name}</h3>
+                  <p className="text-sm text-ink-soft">{member.phone ?? member.email}</p>
                   <div className="flex items-center gap-2 mt-1 flex-wrap">
-                    <span className={`badge text-xs ${todayLog ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                    <span className={`badge text-xs ${todayLog ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
                       {todayLog ? '✓ Active today' : '○ No log today'}
                     </span>
-                    <span className={`badge text-xs ${presence.online ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                    <span className={`badge text-xs ${presence.online ? 'bg-green-100 text-green-700' : 'bg-cream-dark text-ink-soft'}`}>
                       {presence.online ? '● Online now' : presence.label}
                     </span>
                   </div>
@@ -82,26 +82,26 @@ export default function TeamPage() {
               <div className="grid grid-cols-3 gap-3 mb-4">
                 <div className="text-center">
                   <p className="text-xl font-bold text-brand-600">{totalHoursWeek.toFixed(0)}h</p>
-                  <p className="text-xs text-gray-500">This week</p>
+                  <p className="text-xs text-ink-soft">This week</p>
                 </div>
                 <div className="text-center">
                   <p className="text-xl font-bold text-yellow-600">{activeTasks.length}</p>
-                  <p className="text-xs text-gray-500">Open tasks</p>
+                  <p className="text-xs text-ink-soft">Open tasks</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-xl font-bold text-gray-700">{daysActive}/7</p>
-                  <p className="text-xs text-gray-500">Days logged</p>
+                  <p className="text-xl font-bold text-ink-soft">{daysActive}/7</p>
+                  <p className="text-xs text-ink-soft">Days logged</p>
                 </div>
               </div>
 
               {/* Activity Heatmap (last 7 days) */}
               <div>
-                <p className="text-xs text-gray-400 mb-2">Last 7 days</p>
+                <p className="text-xs text-ink-faint mb-2">Last 7 days</p>
                 <div className="flex gap-1">
                   {last7.map(date => {
                     const dayLog = memberLogs.find(l => l.date === date)
                     const hours = dayLog?.hours ?? 0
-                    const intensity = hours === 0 ? 'bg-gray-100' : hours < 4 ? 'bg-brand-200' : hours < 8 ? 'bg-brand-400' : 'bg-brand-600'
+                    const intensity = hours === 0 ? 'bg-cream-dark' : hours < 4 ? 'bg-brand-200' : hours < 8 ? 'bg-brand-400' : 'bg-brand-600'
                     return (
                       <div
                         key={date}
@@ -111,7 +111,7 @@ export default function TeamPage() {
                     )
                   })}
                 </div>
-                <div className="flex justify-between text-xs text-gray-400 mt-1">
+                <div className="flex justify-between text-xs text-ink-faint mt-1">
                   <span>{formatDate(last7[0]).slice(0, 6)}</span>
                   <span>Today</span>
                 </div>
@@ -128,12 +128,12 @@ export default function TeamPage() {
               {/* Active tasks */}
               {activeTasks.length > 0 && (
                 <div className="mt-3">
-                  <p className="text-xs text-gray-400 mb-1">Active tasks:</p>
+                  <p className="text-xs text-ink-faint mb-1">Active tasks:</p>
                   {activeTasks.slice(0, 3).map(t => (
-                    <p key={t.id} className="text-xs text-gray-600 truncate">• {t.title}</p>
+                    <p key={t.id} className="text-xs text-ink-soft truncate">• {t.title}</p>
                   ))}
                   {activeTasks.length > 3 && (
-                    <p className="text-xs text-gray-400">+{activeTasks.length - 3} more</p>
+                    <p className="text-xs text-ink-faint">+{activeTasks.length - 3} more</p>
                   )}
                 </div>
               )}
@@ -143,7 +143,7 @@ export default function TeamPage() {
       </div>
 
       {team.length === 0 && (
-        <div className="text-center py-16 text-gray-400">
+        <div className="text-center py-16 text-ink-faint">
           <UserCheck className="w-10 h-10 mx-auto mb-2 opacity-30" />
           <p>No team members yet. Everyone should sign up!</p>
         </div>

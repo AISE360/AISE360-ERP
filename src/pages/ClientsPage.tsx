@@ -169,14 +169,14 @@ export default function ClientsPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Clients</h1>
+        <h1 className="text-2xl font-bold text-ink">Clients</h1>
         <button onClick={() => openModal()} className="btn-primary flex items-center gap-2">
           <Plus className="w-4 h-4" /> Add Client
         </button>
       </div>
 
       <div className="relative max-w-xs">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
         <input className="input pl-9" placeholder="Search clients..." value={search} onChange={e => setSearch(e.target.value)} />
       </div>
 
@@ -189,8 +189,8 @@ export default function ClientsPage() {
                   {client.company_name.slice(0, 2).toUpperCase()}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-900">{client.company_name}</h3>
-                  <p className="text-sm text-gray-500">{client.contact_person}</p>
+                  <h3 className="font-semibold text-ink">{client.company_name}</h3>
+                  <p className="text-sm text-ink-soft">{client.contact_person}</p>
                 </div>
               </div>
               <div className="flex gap-2">
@@ -198,14 +198,14 @@ export default function ClientsPage() {
                 <button onClick={() => deleteClient(client.id)} className="text-xs text-red-500 hover:underline">Del</button>
               </div>
             </div>
-            <div className="space-y-1 text-sm text-gray-600">
+            <div className="space-y-1 text-sm text-ink-soft">
               <p>📞 {client.phone}</p>
               <p>✉️ {client.email}</p>
               {client.gst_number && <p>🏷️ GST: {client.gst_number}</p>}
-              {client.address && <p className="text-xs text-gray-500 mt-1">{client.address}</p>}
+              {client.address && <p className="text-xs text-ink-soft mt-1">{client.address}</p>}
             </div>
             {client.notes && (
-              <p className="mt-3 text-xs text-gray-500 bg-gray-50 p-2 rounded-lg line-clamp-2">{client.notes}</p>
+              <p className="mt-3 text-xs text-ink-soft bg-cream-dark/60 p-2 rounded-lg line-clamp-2">{client.notes}</p>
             )}
 
             {/* Financial Performance Summary (founders/admins only) */}
@@ -218,9 +218,9 @@ export default function ClientsPage() {
               const cProfit = cCharged - cExpenses
 
               return (
-                <div className="mt-3 pt-3 border-t border-gray-100">
+                <div className="mt-3 pt-3 border-t border-ink/10">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-semibold text-gray-700 flex items-center gap-1">
+                    <span className="text-xs font-semibold text-ink-soft flex items-center gap-1">
                       <Calculator className="w-3.5 h-3.5 text-brand-600" /> Financials
                     </span>
                     <button
@@ -231,17 +231,17 @@ export default function ClientsPage() {
                       <ArrowUpRight className="w-3 h-3" />
                     </button>
                   </div>
-                  <div className="grid grid-cols-3 gap-1 text-center bg-gray-50 p-2 rounded-lg text-xs">
+                  <div className="grid grid-cols-3 gap-1 text-center bg-cream-dark/60 p-2 rounded-lg text-xs">
                     <div>
-                      <p className="text-[10px] text-gray-400">Charged</p>
-                      <p className="font-semibold text-gray-800 font-mono">{formatCurrency(cCharged)}</p>
+                      <p className="text-[10px] text-ink-faint">Charged</p>
+                      <p className="font-semibold text-ink font-mono">{formatCurrency(cCharged)}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-400">Advance</p>
+                      <p className="text-[10px] text-ink-faint">Advance</p>
                       <p className="font-semibold text-green-600 font-mono">{formatCurrency(cAdvance)}</p>
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-400">Pending</p>
+                      <p className="text-[10px] text-ink-faint">Pending</p>
                       <p className={`font-semibold font-mono ${cPending > 0 ? 'text-amber-600' : 'text-green-600'}`}>
                         {formatCurrency(cPending)}
                       </p>
@@ -273,7 +273,7 @@ export default function ClientsPage() {
           </div>
         ))}
         {filtered.length === 0 && (
-          <div className="col-span-3 text-center py-16 text-gray-400">
+          <div className="col-span-3 text-center py-16 text-ink-faint">
             <Users className="w-10 h-10 mx-auto mb-2 opacity-30" />
             <p>No clients yet</p>
           </div>
@@ -282,11 +282,11 @@ export default function ClientsPage() {
 
       {/* Add/Edit Client Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b sticky top-0 bg-white">
               <h2 className="font-semibold">{editClient ? 'Edit Client' : 'New Client'}</h2>
-              <button onClick={() => setShowModal(false)}><X className="w-5 h-5 text-gray-400" /></button>
+              <button onClick={() => setShowModal(false)}><X className="w-5 h-5 text-ink-faint" /></button>
             </div>
             <form onSubmit={handleSubmit} className="p-5 space-y-4">
               <div>
@@ -332,15 +332,15 @@ export default function ClientsPage() {
 
       {/* Send Renewal Notice Modal */}
       {noticeClient && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b sticky top-0 bg-white">
               <div>
-                <h2 className="font-semibold text-gray-900">Send Renewal Notice</h2>
-                <p className="text-xs text-gray-500 mt-0.5">To: <span className="font-medium text-blue-600">{noticeClient.email}</span></p>
+                <h2 className="font-semibold text-ink">Send Renewal Notice</h2>
+                <p className="text-xs text-ink-soft mt-0.5">To: <span className="font-medium text-blue-600">{noticeClient.email}</span></p>
               </div>
               <button onClick={() => { setNoticeClient(null); setNoticeSent(false) }}>
-                <X className="w-5 h-5 text-gray-400" />
+                <X className="w-5 h-5 text-ink-faint" />
               </button>
             </div>
             <div className="p-5">
@@ -349,14 +349,14 @@ export default function ClientsPage() {
                   <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CheckCircle className="w-8 h-8 text-green-600" />
                   </div>
-                  <h3 className="font-semibold text-gray-900 text-lg">Email Sent!</h3>
-                  <p className="text-gray-500 text-sm mt-1">Renewal notice delivered to <strong>{noticeClient.email}</strong></p>
+                  <h3 className="font-semibold text-ink text-lg">Email Sent!</h3>
+                  <p className="text-ink-soft text-sm mt-1">Renewal notice delivered to <strong>{noticeClient.email}</strong></p>
                   <button onClick={() => { setNoticeClient(null); setNoticeSent(false) }} className="mt-6 btn-primary">Done</button>
                 </div>
               ) : noticeLoading ? (
                 <div className="flex items-center justify-center py-12">
                   <Loader2 className="w-6 h-6 animate-spin text-brand-600" />
-                  <span className="ml-2 text-gray-500 text-sm">Loading services...</span>
+                  <span className="ml-2 text-ink-soft text-sm">Loading services...</span>
                 </div>
               ) : (
                 <>
@@ -365,19 +365,19 @@ export default function ClientsPage() {
                       {noticeClient.company_name.slice(0, 2).toUpperCase()}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-900 text-sm">{noticeClient.company_name}</p>
-                      <p className="text-xs text-gray-500">{noticeClient.email}</p>
+                      <p className="font-semibold text-ink text-sm">{noticeClient.company_name}</p>
+                      <p className="text-xs text-ink-soft">{noticeClient.email}</p>
                     </div>
                   </div>
 
                   {noticeItems.length === 0 ? (
-                    <div className="text-center py-8 text-gray-400">
+                    <div className="text-center py-8 text-ink-faint">
                       <Mail className="w-8 h-8 mx-auto mb-2 opacity-30" />
                       <p className="text-sm">No active renewal reminders for this client.</p>
                     </div>
                   ) : (
                     <>
-                      <p className="text-sm text-gray-500 mb-3">
+                      <p className="text-sm text-ink-soft mb-3">
                         <strong>{noticeItems.length}</strong> item{noticeItems.length > 1 ? 's' : ''} will be included:
                       </p>
                       <div className="space-y-2 mb-5 max-h-60 overflow-y-auto pr-1">
@@ -388,19 +388,19 @@ export default function ClientsPage() {
                             : 'text-yellow-700 bg-yellow-50 border-yellow-100'
                           const label = days < 0 ? `${Math.abs(days)}d overdue` : days === 0 ? 'TODAY' : `${days}d left`
                           return (
-                            <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border border-gray-100 bg-gray-50">
+                            <div key={item.id} className="flex items-center justify-between p-3 rounded-lg border border-ink/10 bg-cream-dark/60">
                               <div className="flex-1 min-w-0 mr-3">
-                                <p className="text-sm font-medium text-gray-800 truncate">
+                                <p className="text-sm font-medium text-ink truncate">
                                   {item.title.replace(/^[^–\-]+[–\-]\s*/, '')}
                                 </p>
-                                <p className="text-xs text-gray-500 mt-0.5">{formatDate(item.due_date)}</p>
+                                <p className="text-xs text-ink-soft mt-0.5">{formatDate(item.due_date)}</p>
                               </div>
                               <span className={`text-xs font-bold px-2 py-1 rounded-full border shrink-0 ${color}`}>{label}</span>
                             </div>
                           )
                         })}
                       </div>
-                      <div className="text-xs text-gray-400 bg-gray-50 rounded-lg p-3 mb-5 leading-relaxed">
+                      <div className="text-xs text-ink-faint bg-cream-dark/60 rounded-lg p-3 mb-5 leading-relaxed">
                         📧 Client gets a professional AISE 360 branded email with all items, expiry dates, and a <strong>Contact Us to Renew</strong> button linking back to your Gmail.
                       </div>
                       <div className="flex gap-3">
@@ -432,23 +432,23 @@ export default function ClientsPage() {
         const totalProfit = totalCharged - totalExpenses
 
         return (
-          <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-ink/50 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-              <div className="flex items-center justify-between p-5 border-b border-gray-200">
+              <div className="flex items-center justify-between p-5 border-b border-ink/10">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center">
                     <Calculator className="w-4 h-4" />
                   </div>
                   <div>
-                    <h2 className="font-semibold text-gray-900">
+                    <h2 className="font-semibold text-ink">
                       {selectedClientFinancials.company_name} — Financial Performance
                     </h2>
-                    <p className="text-xs text-gray-500">Service line-items & P&L breakdown</p>
+                    <p className="text-xs text-ink-soft">Service line-items & P&L breakdown</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setSelectedClientFinancials(null)}
-                  className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+                  className="p-1 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -457,9 +457,9 @@ export default function ClientsPage() {
               <div className="p-5 overflow-y-auto space-y-4 flex-1">
                 {/* 5 KPI Stat Cards for Client */}
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
-                  <div className="bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                    <p className="text-[10px] text-gray-500 uppercase">Charged</p>
-                    <p className="text-sm font-bold text-gray-900 font-mono">{formatCurrency(totalCharged)}</p>
+                  <div className="bg-cream-dark/60 p-2.5 rounded-lg border border-ink/10">
+                    <p className="text-[10px] text-ink-soft uppercase">Charged</p>
+                    <p className="text-sm font-bold text-ink font-mono">{formatCurrency(totalCharged)}</p>
                   </div>
                   <div className="bg-green-50/60 p-2.5 rounded-lg border border-green-100">
                     <p className="text-[10px] text-green-700 uppercase">Advance</p>
@@ -480,9 +480,9 @@ export default function ClientsPage() {
                 </div>
 
                 {/* Table of Entries */}
-                <div className="border border-gray-200 rounded-lg overflow-hidden">
+                <div className="border border-ink/10 rounded-lg overflow-hidden">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-gray-50 text-gray-500 font-semibold border-b border-gray-200">
+                    <thead className="bg-cream-dark/60 text-ink-soft font-semibold border-b border-ink/10">
                       <tr>
                         <th className="px-3 py-2">Date</th>
                         <th className="px-3 py-2">Service</th>
@@ -493,10 +493,10 @@ export default function ClientsPage() {
                         <th className="px-3 py-2 text-right">Profit</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-ink/10">
                       {clientEntries.length === 0 ? (
                         <tr>
-                          <td colSpan={7} className="text-center py-6 text-gray-400">
+                          <td colSpan={7} className="text-center py-6 text-ink-faint">
                             No service financial entries found for this client.
                           </td>
                         </tr>
@@ -505,11 +505,11 @@ export default function ClientsPage() {
                           const bal = Math.max(0, Number(e.charged_amount) - Number(e.advance_amount))
                           const prof = Number(e.charged_amount) - Number(e.expense_amount)
                           return (
-                            <tr key={e.id} className="hover:bg-gray-50">
-                              <td className="px-3 py-2 text-gray-500">{formatDate(e.entry_date)}</td>
-                              <td className="px-3 py-2 font-medium text-gray-900">{e.service_name}</td>
+                            <tr key={e.id} className="hover:bg-cream-dark/60">
+                              <td className="px-3 py-2 text-ink-soft">{formatDate(e.entry_date)}</td>
+                              <td className="px-3 py-2 font-medium text-ink">{e.service_name}</td>
                               <td className="px-3 py-2 text-right text-rose-600 font-mono">{formatCurrency(e.expense_amount)}</td>
-                              <td className="px-3 py-2 text-right text-gray-900 font-mono font-semibold">{formatCurrency(e.charged_amount)}</td>
+                              <td className="px-3 py-2 text-right text-ink font-mono font-semibold">{formatCurrency(e.charged_amount)}</td>
                               <td className="px-3 py-2 text-right text-green-600 font-mono">{formatCurrency(e.advance_amount)}</td>
                               <td className="px-3 py-2 text-right text-amber-600 font-mono">{formatCurrency(bal)}</td>
                               <td className={`px-3 py-2 text-right font-mono font-semibold ${prof >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>
@@ -524,7 +524,7 @@ export default function ClientsPage() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
+              <div className="p-4 border-t border-ink/10 bg-cream-dark/60 flex items-center justify-between">
                 <a
                   href="/financial-performance"
                   className="text-xs text-brand-600 hover:text-brand-800 font-medium flex items-center gap-1"

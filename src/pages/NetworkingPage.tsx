@@ -17,7 +17,7 @@ interface NetContact extends BNIContactSeed {
 }
 
 const STATUS_META: Record<NetStatus, { label: string; cls: string }> = {
-  'new': { label: 'New', cls: 'bg-gray-100 text-gray-700' },
+  'new': { label: 'New', cls: 'bg-cream-dark text-ink-soft' },
   'contacted': { label: 'Contacted', cls: 'bg-blue-100 text-blue-700' },
   'follow-up': { label: 'Follow-Up', cls: 'bg-yellow-100 text-yellow-700' },
   'in-crm': { label: 'In CRM', cls: 'bg-purple-100 text-purple-700' },
@@ -337,8 +337,8 @@ export default function NetworkingPage() {
         <div className="flex items-center gap-2">
           <Network className="w-5 h-5 text-brand-600" />
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">Networking</h1>
-            <p className="text-xs text-gray-500">{stats.total} contacts across {stats.meetCount} meet{stats.meetCount === 1 ? '' : 's'} • BNI + all future meets</p>
+            <h1 className="text-2xl font-bold text-ink">Networking</h1>
+            <p className="text-xs text-ink-soft">{stats.total} contacts across {stats.meetCount} meet{stats.meetCount === 1 ? '' : 's'} • BNI + all future meets</p>
           </div>
         </div>
         <div className="flex gap-2 flex-wrap">
@@ -362,14 +362,14 @@ export default function NetworkingPage() {
       <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
         {[
           { label: 'Meets', value: stats.meetCount, cls: 'text-brand-600' },
-          { label: 'Total Contacts', value: stats.total, cls: 'text-gray-900' },
-          { label: 'New', value: stats.fresh, cls: 'text-gray-600' },
+          { label: 'Total Contacts', value: stats.total, cls: 'text-ink' },
+          { label: 'New', value: stats.fresh, cls: 'text-ink-soft' },
           { label: 'Contacted', value: stats.contacted, cls: 'text-blue-600' },
           { label: 'In CRM', value: stats.inCRM, cls: 'text-purple-600' },
           { label: 'In Clients', value: stats.inClients, cls: 'text-green-600' },
         ].map((s) => (
           <div key={s.label} className="card p-3 text-center">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wide">{s.label}</p>
+            <p className="text-[11px] text-ink-soft uppercase tracking-wide">{s.label}</p>
             <p className={`text-xl font-bold ${s.cls}`}>{s.value}</p>
           </div>
         ))}
@@ -378,14 +378,14 @@ export default function NetworkingPage() {
       {/* Filters */}
       <div className="space-y-2">
         <div className="flex gap-1.5 flex-wrap items-center">
-          <span className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mr-1">Meet:</span>
-          <button onClick={() => setMeetFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${meetFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+          <span className="text-[11px] font-bold text-ink-faint uppercase tracking-wide mr-1">Meet:</span>
+          <button onClick={() => setMeetFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${meetFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
             All ({contacts.length})
           </button>
           {meets.map((m) => {
             const n = contacts.filter((c) => c.meet === m).length
             return (
-              <button key={m} onClick={() => { setMeetFilter(meetFilter === m ? 'all' : m); setTeamFilter(0) }} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${meetFilter === m ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+              <button key={m} onClick={() => { setMeetFilter(meetFilter === m ? 'all' : m); setTeamFilter(0) }} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${meetFilter === m ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
                 {m} ({n})
               </button>
             )
@@ -393,11 +393,11 @@ export default function NetworkingPage() {
         </div>
         <div className="flex gap-2 flex-wrap items-center">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
             <input className="input pl-9" placeholder="Search name, company, email, phone..." value={search} onChange={(e) => setSearch(e.target.value)} />
           </div>
           <div className="flex gap-1.5 flex-wrap">
-            <button onClick={() => setTeamFilter(0)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${teamFilter === 0 ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+            <button onClick={() => setTeamFilter(0)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${teamFilter === 0 ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
               All Groups
             </button>
             {BNI_TEAMS.map((t) => {
@@ -405,14 +405,14 @@ export default function NetworkingPage() {
               const n = scope.filter((c) => c.team === t.id).length
               if (n === 0) return null
               return (
-                <button key={t.id} onClick={() => setTeamFilter(teamFilter === t.id ? 0 : t.id)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${teamFilter === t.id ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+                <button key={t.id} onClick={() => setTeamFilter(teamFilter === t.id ? 0 : t.id)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${teamFilter === t.id ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
                   Group {t.id} ({n})
                 </button>
               )
             })}
           </div>
           <div className="flex items-center gap-1.5 ml-auto">
-            <Filter className="w-3.5 h-3.5 text-gray-400" />
+            <Filter className="w-3.5 h-3.5 text-ink-faint" />
             <select className="input !w-auto text-xs" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as any)}>
               <option value="all">All status</option>
               {(Object.keys(STATUS_META) as NetStatus[]).map((s) => (
@@ -436,8 +436,8 @@ export default function NetworkingPage() {
                     {ct.company.slice(0, 2).toUpperCase()}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-sm text-gray-900 truncate">{ct.company}</p>
-                    <p className="text-xs text-gray-500 truncate">{ct.name}</p>
+                    <p className="font-semibold text-sm text-ink truncate">{ct.company}</p>
+                    <p className="text-xs text-ink-soft truncate">{ct.name}</p>
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1 shrink-0">
@@ -446,18 +446,18 @@ export default function NetworkingPage() {
                 </div>
               </div>
 
-              <div className="text-xs text-gray-600 space-y-0.5 mb-2">
+              <div className="text-xs text-ink-soft space-y-0.5 mb-2">
                 <p className="truncate">📞 {ct.phones.join(' / ') || '-'}</p>
                 <p className="truncate" title={ct.emails.join(', ')}>✉️ {ct.emails.join(', ') || '-'}</p>
               </div>
 
-              {ct.notes && <p className="text-[11px] text-gray-500 bg-gray-50 rounded-lg p-2 mb-2 line-clamp-2">📝 {ct.notes}</p>}
+              {ct.notes && <p className="text-[11px] text-ink-soft bg-cream-dark/60 rounded-lg p-2 mb-2 line-clamp-2">📝 {ct.notes}</p>}
 
               {/* quick reach */}
               <div className="flex gap-1.5 mb-2">
                 {ct.phone && (
                   <>
-                    <a href={`tel:${ct.phone}`} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[11px] font-semibold text-gray-700">
+                    <a href={`tel:${ct.phone}`} className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-cream-dark hover:bg-ink/10 text-[11px] font-semibold text-ink-soft">
                       <Phone className="w-3 h-3" /> Call
                     </a>
                     <a href={`https://wa.me/${waNumber(ct.phone)}?text=${encodeURIComponent(`Hi ${ct.name}, this is AISE 360 (Pune). Great connecting at ${ct.meet}! Would love to explore how we can work together.`)}`} target="_blank" rel="noreferrer" className="flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-green-50 hover:bg-green-100 text-[11px] font-semibold text-green-700 border border-green-200">
@@ -484,7 +484,7 @@ export default function NetworkingPage() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-1.5 mt-auto pt-2 border-t border-gray-100">
+              <div className="flex items-center gap-1.5 mt-auto pt-2 border-t border-ink/10">
                 <select
                   value={ct.status}
                   onChange={(e) => setStatus(ct, e.target.value as NetStatus)}
@@ -503,7 +503,7 @@ export default function NetworkingPage() {
         })}
       </div>
       {filtered.length === 0 && (
-        <div className="text-center py-16 text-gray-400">
+        <div className="text-center py-16 text-ink-faint">
           <Users className="w-10 h-10 mx-auto mb-2 opacity-30" />
           <p>No contacts match your filters</p>
           {meetFilter !== 'all' && contacts.filter((c) => c.meet === meetFilter).length === 0 && (
@@ -514,18 +514,18 @@ export default function NetworkingPage() {
 
       {/* New Meet modal */}
       {showMeet && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-sm">
             <div className="flex items-center justify-between p-5 border-b">
               <h2 className="font-semibold flex items-center gap-2"><CalendarPlus className="w-4 h-4 text-brand-600" /> New Meet / Event</h2>
-              <button onClick={() => setShowMeet(false)}><X className="w-5 h-5 text-gray-400" /></button>
+              <button onClick={() => setShowMeet(false)}><X className="w-5 h-5 text-ink-faint" /></button>
             </div>
             <form onSubmit={addMeet} className="p-5 space-y-3">
               <div>
                 <label className="label">Meet name *</label>
                 <input className="input" value={meetDraft} onChange={(e) => setMeetDraft(e.target.value)} required placeholder="e.g. Rotary Meet, Expo 2026, BNI Meet Oct" />
               </div>
-              <p className="text-[11px] text-gray-400">Creates a new group to store that meet's contacts. Your BNI contacts stay untouched.</p>
+              <p className="text-[11px] text-ink-faint">Creates a new group to store that meet's contacts. Your BNI contacts stay untouched.</p>
               <div className="flex gap-3 pt-1">
                 <button type="button" onClick={() => setShowMeet(false)} className="btn-secondary flex-1">Cancel</button>
                 <button type="submit" className="btn-primary flex-1">Create Meet</button>
@@ -537,11 +537,11 @@ export default function NetworkingPage() {
 
       {/* Add modal */}
       {showAdd && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b sticky top-0 bg-white">
               <h2 className="font-semibold">Add Contact</h2>
-              <button onClick={() => setShowAdd(false)}><X className="w-5 h-5 text-gray-400" /></button>
+              <button onClick={() => setShowAdd(false)}><X className="w-5 h-5 text-ink-faint" /></button>
             </div>
             <form onSubmit={addManual} className="p-5 space-y-3">
               <div>
@@ -577,11 +577,11 @@ export default function NetworkingPage() {
 
       {/* Note modal */}
       {editNote && (
-        <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
             <div className="flex items-center justify-between p-5 border-b">
               <h2 className="font-semibold text-sm">Note - {editNote.company}</h2>
-              <button onClick={() => setEditNote(null)}><X className="w-5 h-5 text-gray-400" /></button>
+              <button onClick={() => setEditNote(null)}><X className="w-5 h-5 text-ink-faint" /></button>
             </div>
             <div className="p-5 space-y-3">
               <textarea className="input" rows={4} value={noteDraft} onChange={(e) => setNoteDraft(e.target.value)} placeholder={`Met at ${editNote.meet}, discussed...`} />

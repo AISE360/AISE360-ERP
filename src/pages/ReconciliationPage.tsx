@@ -27,7 +27,7 @@ const CATEGORY_STYLE: Record<string, string> = {
   service_expense: 'bg-rose-100 text-rose-700',
   company_expense: 'bg-purple-100 text-purple-700',
   owner_transfer: 'bg-cyan-100 text-cyan-700',
-  personal: 'bg-gray-100 text-gray-500',
+  personal: 'bg-cream-dark text-ink-soft',
   unclassified: 'bg-amber-100 text-amber-800',
 }
 
@@ -96,8 +96,8 @@ export default function ReconciliationPage() {
     return (
       <div className="max-w-xl mx-auto text-center py-20">
         <Landmark className="w-10 h-10 mx-auto mb-3 text-gray-300" />
-        <h1 className="text-xl font-bold text-gray-900">Bank Statement not loaded</h1>
-        <p className="text-sm text-gray-500 mt-2">Run <code className="bg-gray-100 px-1.5 py-0.5 rounded font-mono">supabase-bank-statement.sql</code> once in your Supabase SQL editor to load all 53 Axis transactions with sheet mapping.</p>
+        <h1 className="text-xl font-bold text-ink">Bank Statement not loaded</h1>
+        <p className="text-sm text-ink-soft mt-2">Run <code className="bg-cream-dark px-1.5 py-0.5 rounded font-mono">supabase-bank-statement.sql</code> once in your Supabase SQL editor to load all 53 Axis transactions with sheet mapping.</p>
       </div>
     )
   }
@@ -111,31 +111,31 @@ export default function ReconciliationPage() {
           <Landmark className="w-5 h-5" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Bank Reconciliation</h1>
-          <p className="text-xs text-gray-500">Axis A/c 925020049305366 · 01/01/2026 – 25/09/2026 · every line mapped to the books</p>
+          <h1 className="text-2xl font-bold text-ink tracking-tight">Bank Reconciliation</h1>
+          <p className="text-xs text-ink-soft">Axis A/c 925020049305366 · 01/01/2026 – 25/09/2026 · every line mapped to the books</p>
         </div>
       </div>
 
       {/* Summary */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
         <div className="card p-4">
-          <p className="text-[11px] text-gray-500 uppercase tracking-wide flex items-center gap-1"><ArrowDownLeft className="w-3 h-3 text-green-600" /> Total Credits</p>
+          <p className="text-[11px] text-ink-soft uppercase tracking-wide flex items-center gap-1"><ArrowDownLeft className="w-3 h-3 text-green-600" /> Total Credits</p>
           <p className="text-lg font-bold text-green-600 font-mono">{formatCurrency(totals.cr)}</p>
         </div>
         <div className="card p-4">
-          <p className="text-[11px] text-gray-500 uppercase tracking-wide flex items-center gap-1"><ArrowUpRight className="w-3 h-3 text-rose-600" /> Total Debits</p>
+          <p className="text-[11px] text-ink-soft uppercase tracking-wide flex items-center gap-1"><ArrowUpRight className="w-3 h-3 text-rose-600" /> Total Debits</p>
           <p className="text-lg font-bold text-rose-600 font-mono">{formatCurrency(totals.dr)}</p>
         </div>
         <div className="card p-4">
-          <p className="text-[11px] text-gray-500 uppercase tracking-wide">Closing Balance</p>
-          <p className="text-lg font-bold text-gray-900 font-mono">{formatCurrency(totals.closing)}</p>
+          <p className="text-[11px] text-ink-soft uppercase tracking-wide">Closing Balance</p>
+          <p className="text-lg font-bold text-ink font-mono">{formatCurrency(totals.closing)}</p>
         </div>
         <div className="card p-4">
-          <p className="text-[11px] text-gray-500 uppercase tracking-wide">Mapped</p>
+          <p className="text-[11px] text-ink-soft uppercase tracking-wide">Mapped</p>
           <p className="text-lg font-bold text-brand-700">{totals.matched}/{txns.length}</p>
         </div>
         <div className={`card p-4 ${verified ? 'border-green-200 bg-green-50/50' : 'border-red-200 bg-red-50/50'}`}>
-          <p className="text-[11px] text-gray-500 uppercase tracking-wide">Statement Check</p>
+          <p className="text-[11px] text-ink-soft uppercase tracking-wide">Statement Check</p>
           <p className={`text-sm font-bold flex items-center gap-1.5 mt-1 ${verified ? 'text-green-700' : 'text-red-600'}`}>
             {verified ? <><CheckCircle2 className="w-4 h-4" /> Verified ✓</> : <><AlertTriangle className="w-4 h-4" /> Mismatch</>}
           </p>
@@ -147,7 +147,7 @@ export default function ReconciliationPage() {
         <div className="card p-4 border-amber-200 bg-amber-50/60">
           <button onClick={() => setOnlyGaps(!onlyGaps)} className="flex items-center gap-2 w-full text-left">
             <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-            <p className="text-sm font-semibold text-gray-900">
+            <p className="text-sm font-semibold text-ink">
               {totals.gaps.length} transactions need your confirmation
               <span className="ml-2 text-xs font-normal text-amber-700">{onlyGaps ? '(showing only gaps — click to show all)' : '(click to filter)'}</span>
             </p>
@@ -158,14 +158,14 @@ export default function ReconciliationPage() {
       {/* Filters */}
       <div className="flex gap-2 flex-wrap items-center">
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
           <input className="input pl-9 text-xs" placeholder="Search particulars, client, no..." value={search} onChange={(e) => setSearch(e.target.value)} />
         </div>
-        <button onClick={() => setCatFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border ${catFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-gray-600 border-gray-200'}`}>
+        <button onClick={() => setCatFilter('all')} className={`px-3 py-1.5 rounded-full text-xs font-medium border ${catFilter === 'all' ? 'bg-gray-900 text-white border-gray-900' : 'bg-white text-ink-soft border-ink/10'}`}>
           All ({txns.length})
         </button>
         {cats.map(([c, n]) => (
-          <button key={c} onClick={() => setCatFilter(catFilter === c ? 'all' : c)} className={`px-3 py-1.5 rounded-full text-xs font-medium border ${catFilter === c ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+          <button key={c} onClick={() => setCatFilter(catFilter === c ? 'all' : c)} className={`px-3 py-1.5 rounded-full text-xs font-medium border ${catFilter === c ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
             {CATEGORY_LABEL[c] ?? c} ({n})
           </button>
         ))}
@@ -175,7 +175,7 @@ export default function ReconciliationPage() {
       <div className="card overflow-hidden">
         <div className="overflow-x-auto max-h-[65vh] overflow-y-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
+            <thead className="bg-cream-dark/60 border-b border-ink/10 text-ink-soft uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
               <tr>
                 <th className="px-3 py-3 text-center w-12">#</th>
                 <th className="px-3 py-3">Date</th>
@@ -186,20 +186,20 @@ export default function ReconciliationPage() {
                 <th className="px-3 py-3 text-right">Balance</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-ink/10">
               {filtered.map((t) => (
-                <tr key={t.id} className="hover:bg-brand-50/50 even:bg-gray-50/60">
-                  <td className="px-3 py-2.5 text-center text-gray-400 font-mono">{t.sno}</td>
-                  <td className="px-3 py-2.5 whitespace-nowrap text-gray-600">{formatDate(t.txn_date)}</td>
+                <tr key={t.id} className="hover:bg-brand-50/50 even:bg-cream-dark/60/60">
+                  <td className="px-3 py-2.5 text-center text-ink-faint font-mono">{t.sno}</td>
+                  <td className="px-3 py-2.5 whitespace-nowrap text-ink-soft">{formatDate(t.txn_date)}</td>
                   <td className="px-3 py-2.5 min-w-[220px]">
-                    <p className="font-medium text-gray-800 leading-snug">{t.particulars}</p>
-                    {t.notes && <p className="text-[11px] text-gray-400 mt-0.5 leading-snug">📝 {t.notes}</p>}
+                    <p className="font-medium text-ink leading-snug">{t.particulars}</p>
+                    {t.notes && <p className="text-[11px] text-ink-faint mt-0.5 leading-snug">📝 {t.notes}</p>}
                   </td>
                   <td className="px-3 py-2.5 whitespace-nowrap">
-                    <span className={`badge text-[11px] ${CATEGORY_STYLE[t.category] ?? 'bg-gray-100 text-gray-600'}`}>{CATEGORY_LABEL[t.category] ?? t.category}</span>
+                    <span className={`badge text-[11px] ${CATEGORY_STYLE[t.category] ?? 'bg-cream-dark text-ink-soft'}`}>{CATEGORY_LABEL[t.category] ?? t.category}</span>
                   </td>
-                  <td className="px-3 py-2.5 whitespace-nowrap text-gray-600">
-                    {t.linked_client && <span className="font-medium text-gray-800">{t.linked_client} </span>}
+                  <td className="px-3 py-2.5 whitespace-nowrap text-ink-soft">
+                    {t.linked_client && <span className="font-medium text-ink">{t.linked_client} </span>}
                     {t.sheet_ref
                       ? <Link to="/financial-performance" className="text-brand-600 hover:underline font-mono text-[11px]">{t.sheet_ref}</Link>
                       : <span className="text-gray-300">—</span>}
@@ -207,13 +207,13 @@ export default function ReconciliationPage() {
                   <td className={`px-3 py-2.5 text-right font-mono font-semibold whitespace-nowrap ${t.dr_cr === 'CR' ? 'text-green-600' : 'text-rose-600'}`}>
                     {t.dr_cr === 'CR' ? '+' : '−'}{formatCurrency(t.amount)}
                   </td>
-                  <td className="px-3 py-2.5 text-right font-mono text-gray-500 whitespace-nowrap">{formatCurrency(t.balance)}</td>
+                  <td className="px-3 py-2.5 text-right font-mono text-ink-soft whitespace-nowrap">{formatCurrency(t.balance)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        {filtered.length === 0 && <p className="text-center text-gray-400 text-sm py-10">No transactions match</p>}
+        {filtered.length === 0 && <p className="text-center text-ink-faint text-sm py-10">No transactions match</p>}
       </div>
     </div>
   )

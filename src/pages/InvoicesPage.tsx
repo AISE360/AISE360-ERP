@@ -67,7 +67,7 @@ export default function InvoicesPage() {
   const totalPaid = invoices.filter(i => i.status === 'paid').reduce((s, i) => s + i.amount, 0)
 
   const STATUS_COLORS: Record<string, string> = {
-    draft: 'bg-gray-100 text-gray-600',
+    draft: 'bg-cream-dark text-ink-soft',
     sent: 'bg-blue-100 text-blue-700',
     paid: 'bg-green-100 text-green-700',
     overdue: 'bg-red-100 text-red-700',
@@ -80,7 +80,7 @@ export default function InvoicesPage() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FileText className="w-5 h-5 text-brand-600" />
-          <h1 className="text-2xl font-bold text-gray-900">Invoices</h1>
+          <h1 className="text-2xl font-bold text-ink">Invoices</h1>
         </div>
         <button onClick={() => setShowForm(!showForm)} className="btn-primary flex items-center gap-2">
           <Plus className="w-4 h-4" /> New Invoice
@@ -90,11 +90,11 @@ export default function InvoicesPage() {
       {/* Summary */}
       <div className="grid grid-cols-2 gap-4">
         <div className="card p-4">
-          <p className="text-xs text-gray-500">Total Paid</p>
+          <p className="text-xs text-ink-soft">Total Paid</p>
           <p className="text-xl font-bold text-green-600">{formatCurrency(totalPaid)}</p>
         </div>
         <div className="card p-4">
-          <p className="text-xs text-gray-500">Pending / Overdue</p>
+          <p className="text-xs text-ink-soft">Pending / Overdue</p>
           <p className="text-xl font-bold text-yellow-600">{formatCurrency(totalPending)}</p>
         </div>
       </div>
@@ -105,7 +105,7 @@ export default function InvoicesPage() {
           <button
             key={s}
             onClick={() => setStatusFilter(s)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${statusFilter === s ? 'bg-brand-600 text-white' : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50'}`}
+            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${statusFilter === s ? 'bg-brand-600 text-white' : 'bg-white border border-ink/10 text-ink-soft hover:bg-cream-dark/60'}`}
           >
             {s.charAt(0).toUpperCase() + s.slice(1)}
           </button>
@@ -117,7 +117,7 @@ export default function InvoicesPage() {
         <div className="card p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold">New Invoice</h2>
-            <button onClick={() => setShowForm(false)}><X className="w-4 h-4 text-gray-400" /></button>
+            <button onClick={() => setShowForm(false)}><X className="w-4 h-4 text-ink-faint" /></button>
           </div>
           <form onSubmit={handleSubmit} className="grid grid-cols-2 gap-3">
             <div>
@@ -171,25 +171,25 @@ export default function InvoicesPage() {
       {/* Invoices Table */}
       <div className="card overflow-hidden">
         <table className="w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
+          <thead className="bg-cream-dark/60 border-b border-ink/10">
             <tr>
               {['Invoice #', 'Client', 'Project', 'Amount', 'Due Date', 'Overdue', 'Status', 'Actions'].map(h => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">{h}</th>
+                <th key={h} className="text-left px-4 py-3 text-xs font-medium text-ink-soft uppercase tracking-wide">{h}</th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-ink/10">
             {filtered.map(inv => {
               const overdueDays = inv.status !== 'paid' ? getDaysOverdue(inv.due_date) : 0
               return (
-                <tr key={inv.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{inv.invoice_number}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{(inv.client as Client)?.company_name ?? '—'}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{(inv as any).project?.name ?? '—'}</td>
-                  <td className="px-4 py-3 text-sm font-semibold text-gray-900">{formatCurrency(inv.amount)}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{formatDate(inv.due_date)}</td>
+                <tr key={inv.id} className="hover:bg-cream-dark/60">
+                  <td className="px-4 py-3 text-sm font-medium text-ink">{inv.invoice_number}</td>
+                  <td className="px-4 py-3 text-sm text-ink-soft">{(inv.client as Client)?.company_name ?? '—'}</td>
+                  <td className="px-4 py-3 text-sm text-ink-soft">{(inv as any).project?.name ?? '—'}</td>
+                  <td className="px-4 py-3 text-sm font-semibold text-ink">{formatCurrency(inv.amount)}</td>
+                  <td className="px-4 py-3 text-sm text-ink-soft">{formatDate(inv.due_date)}</td>
                   <td className="px-4 py-3 text-sm">
-                    {overdueDays > 0 ? <span className="text-red-600 font-medium">{overdueDays}d overdue</span> : <span className="text-gray-400">—</span>}
+                    {overdueDays > 0 ? <span className="text-red-600 font-medium">{overdueDays}d overdue</span> : <span className="text-ink-faint">—</span>}
                   </td>
                   <td className="px-4 py-3">
                     <span className={`badge ${STATUS_COLORS[inv.status]}`}>{inv.status}</span>
@@ -203,7 +203,7 @@ export default function InvoicesPage() {
               )
             })}
             {filtered.length === 0 && (
-              <tr><td colSpan={8} className="text-center py-10 text-gray-400">No invoices found</td></tr>
+              <tr><td colSpan={8} className="text-center py-10 text-ink-faint">No invoices found</td></tr>
             )}
           </tbody>
         </table>

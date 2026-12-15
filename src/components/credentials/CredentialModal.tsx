@@ -125,7 +125,7 @@ export default function CredentialModal({
   }
 
   const getPasswordStrength = () => {
-    if (!password) return { label: 'Empty', color: 'bg-gray-200', width: '0%' }
+    if (!password) return { label: 'Empty', color: 'bg-ink/10', width: '0%' }
     let score = 0
     if (password.length >= 8) score++
     if (password.length >= 14) score++
@@ -222,26 +222,26 @@ export default function CredentialModal({
   const strength = getPasswordStrength()
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-gray-100 animate-scale-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden border border-ink/10 animate-scale-in">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-brand-50/50 via-white to-gray-50/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10 bg-gradient-to-r from-brand-50/50 via-white to-gray-50/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20">
               <KeyRound className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-ink">
                 {credential ? 'Edit Credential' : 'Add Client Credential'}
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-soft">
                 Encrypted at rest with AES-256-GCM
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1.5 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -249,7 +249,7 @@ export default function CredentialModal({
 
         {/* Loading state while decrypting */}
         {loading ? (
-          <div className="py-16 flex flex-col items-center justify-center gap-3 text-gray-500">
+          <div className="py-16 flex flex-col items-center justify-center gap-3 text-ink-soft">
             <Loader2 className="w-8 h-8 animate-spin text-brand-600" />
             <p className="text-sm font-medium">Decrypting credentials securely...</p>
           </div>
@@ -375,7 +375,7 @@ export default function CredentialModal({
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="p-1.5 text-gray-400 hover:text-gray-700 rounded-md transition-colors"
+                    className="p-1.5 text-ink-faint hover:text-ink-soft rounded-md transition-colors"
                     title={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? (
@@ -390,13 +390,13 @@ export default function CredentialModal({
               {/* Password strength indicator */}
               {password && (
                 <div className="mt-1.5 flex items-center gap-2">
-                  <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="flex-1 h-1.5 bg-cream-dark rounded-full overflow-hidden">
                     <div
                       className={`h-full transition-all duration-300 ${strength.color}`}
                       style={{ width: strength.width }}
                     />
                   </div>
-                  <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">
+                  <span className="text-[10px] font-semibold text-ink-soft uppercase tracking-wider">
                     {strength.label}
                   </span>
                 </div>
@@ -440,7 +440,7 @@ export default function CredentialModal({
             </div>
 
             {/* Footer buttons */}
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
+            <div className="pt-3 border-t border-ink/10 flex items-center justify-end gap-2.5">
               <button
                 type="button"
                 onClick={onClose}

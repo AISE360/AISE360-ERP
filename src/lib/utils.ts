@@ -39,29 +39,29 @@ export function getInitials(name: string): string {
 
 export function getStatusColor(status: string): string {
   const map: Record<string, string> = {
-    active: 'bg-green-100 text-green-700',
-    completed: 'bg-blue-100 text-blue-700',
-    'on-hold': 'bg-yellow-100 text-yellow-700',
+    active: 'bg-mint-soft text-emerald-800',
+    completed: 'bg-brand-100 text-brand-700',
+    'on-hold': 'bg-sunny-soft text-amber-800',
     cancelled: 'bg-red-100 text-red-700',
-    todo: 'bg-gray-100 text-gray-700',
+    todo: 'bg-cream-dark text-ink-soft',
     'in-progress': 'bg-brand-100 text-brand-700',
     testing: 'bg-purple-100 text-purple-700',
-    done: 'bg-green-100 text-green-700',
-    won: 'bg-green-100 text-green-700',
+    done: 'bg-mint-soft text-emerald-800',
+    won: 'bg-mint-soft text-emerald-800',
     lost: 'bg-red-100 text-red-700',
-    lead: 'bg-gray-100 text-gray-700',
-    qualified: 'bg-blue-100 text-blue-700',
-    proposal: 'bg-yellow-100 text-yellow-700',
+    lead: 'bg-cream-dark text-ink-soft',
+    qualified: 'bg-brand-100 text-brand-700',
+    proposal: 'bg-sunny-soft text-amber-800',
     negotiation: 'bg-orange-100 text-orange-700',
   }
-  return map[status?.toLowerCase()] ?? 'bg-gray-100 text-gray-700'
+  return map[status?.toLowerCase()] ?? 'bg-cream-dark text-ink-soft'
 }
 
 export function getPriorityColor(priority: string): string {
   const map: Record<string, string> = {
-    low: 'bg-gray-100 text-gray-600',
-    medium: 'bg-yellow-100 text-yellow-700',
+    low: 'bg-cream-dark text-ink-soft',
+    medium: 'bg-sunny-soft text-amber-800',
     high: 'bg-red-100 text-red-700',
   }
-  return map[priority?.toLowerCase()] ?? 'bg-gray-100 text-gray-600'
+  return map[priority?.toLowerCase()] ?? 'bg-cream-dark text-ink-soft'
 }

@@ -58,11 +58,11 @@ export default function TaskModal({ projectId, task, onClose, onSaved }: Props) 
   }
 
   return (
-    <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-ink/45 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-xl w-full max-w-md">
-        <div className="flex items-center justify-between p-5 border-b border-gray-200">
-          <h2 className="font-semibold text-gray-900">{task ? 'Edit Task' : 'New Task'}</h2>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-600"><X className="w-5 h-5" /></button>
+        <div className="flex items-center justify-between p-5 border-b border-ink/10">
+          <h2 className="font-semibold text-ink">{task ? 'Edit Task' : 'New Task'}</h2>
+          <button onClick={onClose} className="text-ink-faint hover:text-ink-soft"><X className="w-5 h-5" /></button>
         </div>
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {error && <div className="bg-red-50 text-red-700 px-4 py-3 rounded-lg text-sm">{error}</div>}

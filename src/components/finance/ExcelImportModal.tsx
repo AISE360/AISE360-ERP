@@ -279,26 +279,26 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-ink/50 z-50 flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-ink/10">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
               <FileSpreadsheet className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-semibold text-gray-900 text-base">
+              <h2 className="font-semibold text-ink text-base">
                 Import Financial Records from Excel / CSV
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-soft">
                 Bulk migrate your existing spreadsheets with client mapping & validation
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors"
+            className="p-1 rounded-lg text-ink-faint hover:text-ink-soft hover:bg-cream-dark transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -342,7 +342,7 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
                     onChange={handleFileUpload}
                   />
                 </label>
-                <span className="text-xs text-gray-400">or paste spreadsheet rows directly below</span>
+                <span className="text-xs text-ink-faint">or paste spreadsheet rows directly below</span>
               </div>
 
               <textarea
@@ -361,10 +361,10 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-semibold text-gray-900 text-sm">
+                  <h3 className="font-semibold text-ink text-sm">
                     Review & Confirm ({parsedRows.length} rows parsed)
                   </h3>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-ink-soft">
                     Verify client associations and calculated totals before inserting
                   </p>
                 </div>
@@ -378,9 +378,9 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
               </div>
 
               {/* Preview Table */}
-              <div className="border border-gray-200 rounded-xl overflow-hidden max-h-[380px] overflow-y-auto">
+              <div className="border border-ink/10 rounded-xl overflow-hidden max-h-[380px] overflow-y-auto">
                 <table className="w-full text-xs">
-                  <thead className="bg-gray-50 border-b border-gray-200 sticky top-0 text-gray-600 font-semibold">
+                  <thead className="bg-cream-dark/60 border-b border-ink/10 sticky top-0 text-ink-soft font-semibold">
                     <tr>
                       <th className="px-3 py-2 text-left">Date</th>
                       <th className="px-3 py-2 text-left">Client (Matched)</th>
@@ -393,18 +393,18 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
                       <th className="px-3 py-2 text-left">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-ink/10">
                     {parsedRows.map((row, idx) => {
                       const balance = Math.max(0, row.charged - row.advance)
                       const profit = row.charged - row.expense
                       const matched = clients.find(c => c.id === row.matchedClientId)
 
                       return (
-                        <tr key={row.id} className="hover:bg-gray-50">
-                          <td className="px-3 py-2 text-gray-500">{row.date}</td>
+                        <tr key={row.id} className="hover:bg-cream-dark/60">
+                          <td className="px-3 py-2 text-ink-soft">{row.date}</td>
                           <td className="px-3 py-2 font-medium">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-gray-900">{row.clientName}</span>
+                              <span className="text-ink">{row.clientName}</span>
                               {matched ? (
                                 <span className="badge bg-green-50 text-green-700 text-[10px] py-0 px-1">
                                   ✓ {matched.company_name}
@@ -416,11 +416,11 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
                               )}
                             </div>
                           </td>
-                          <td className="px-3 py-2 text-gray-800">{row.serviceName}</td>
+                          <td className="px-3 py-2 text-ink">{row.serviceName}</td>
                           <td className="px-3 py-2 text-right text-red-600 font-mono">
                             {formatCurrency(row.expense)}
                           </td>
-                          <td className="px-3 py-2 text-right text-gray-900 font-mono font-medium">
+                          <td className="px-3 py-2 text-right text-ink font-mono font-medium">
                             {formatCurrency(row.charged)}
                           </td>
                           <td className="px-3 py-2 text-right text-green-600 font-mono font-medium">
@@ -458,7 +458,7 @@ export default function ExcelImportModal({ clients, onClose, onImportComplete }:
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-gray-200 bg-gray-50">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-ink/10 bg-cream-dark/60">
           <button type="button" onClick={onClose} className="btn-secondary" disabled={loading}>
             Cancel
           </button>

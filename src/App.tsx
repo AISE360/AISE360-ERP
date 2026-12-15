@@ -1,35 +1,35 @@
-import { useEffect, useState } from 'react'
+import { lazy, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom'
 import { supabase, isSupabaseConfigured } from '@/lib/supabase'
 import { useAuthStore, isPrivilegedRole } from '@/store/authStore'
+import { loadMembership, rememberAuthProblem } from '@/lib/auth'
+import type { Profile } from '@/types'
 
 // Auth pages
 import LoginPage from '@/pages/auth/LoginPage'
-import SignupPage from '@/pages/auth/SignupPage'
-import ForgotPasswordPage from '@/pages/auth/ForgotPasswordPage'
 
 // App layout
 import AppLayout from '@/components/layout/AppLayout'
 
-// App pages
-import DashboardPage from '@/pages/DashboardPage'
-import ProjectsPage from '@/pages/ProjectsPage'
-import ProjectDetailPage from '@/pages/ProjectDetailPage'
-import TasksPage from '@/pages/TasksPage'
-import DailyLogPage from '@/pages/DailyLogPage'
-import ClientsPage from '@/pages/ClientsPage'
-import FinancePage from '@/pages/FinancePage'
-import ExpensesPage from '@/pages/ExpensesPage'
-import InvoicesPage from '@/pages/InvoicesPage'
-import FollowUpsPage from '@/pages/FollowUpsPage'
-import NetworkingPage from '@/pages/NetworkingPage'
-import BNIPage from '@/pages/BNIPage'
-import CampaignsPage from '@/pages/CampaignsPage'
-import ReconciliationPage from '@/pages/ReconciliationPage'
-import TeamPage from '@/pages/TeamPage'
-import FinancialPerformancePage from '@/pages/FinancialPerformancePage'
-import IdeasPage from '@/pages/IdeasPage'
-import CredentialsPage from '@/pages/CredentialsPage'
+// App pages - lazy loaded so the first paint stays small
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'))
+const ProjectsPage = lazy(() => import('@/pages/ProjectsPage'))
+const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetailPage'))
+const TasksPage = lazy(() => import('@/pages/TasksPage'))
+const DailyLogPage = lazy(() => import('@/pages/DailyLogPage'))
+const ClientsPage = lazy(() => import('@/pages/ClientsPage'))
+const FinancePage = lazy(() => import('@/pages/FinancePage'))
+const ExpensesPage = lazy(() => import('@/pages/ExpensesPage'))
+const InvoicesPage = lazy(() => import('@/pages/InvoicesPage'))
+const FollowUpsPage = lazy(() => import('@/pages/FollowUpsPage'))
+const NetworkingPage = lazy(() => import('@/pages/NetworkingPage'))
+const BNIPage = lazy(() => import('@/pages/BNIPage'))
+const CampaignsPage = lazy(() => import('@/pages/CampaignsPage'))
+const ReconciliationPage = lazy(() => import('@/pages/ReconciliationPage'))
+const TeamPage = lazy(() => import('@/pages/TeamPage'))
+const FinancialPerformancePage = lazy(() => import('@/pages/FinancialPerformancePage'))
+const IdeasPage = lazy(() => import('@/pages/IdeasPage'))
+const CredentialsPage = lazy(() => import('@/pages/CredentialsPage'))
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthStore()
@@ -57,7 +57,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
       <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-600" />
       {stuck && (
         <div className="text-center">
-          <p className="text-sm text-gray-500">Taking too long to verify login…</p>
+          <p className="text-sm text-ink-soft">Taking too long to verify login…</p>
           <Link to="/login" state={{ from: location.pathname }} replace className="text-sm text-brand-600 hover:underline font-medium">
             Go to Login
           </Link>
@@ -83,36 +83,35 @@ function RequirePrivileged({ children }: { children: React.ReactNode }) {
   return <>{children}</>
 }
 
-async function fetchProfile(userId: string, fallback: { email?: string | null; phone?: string | null; fullName: string }) {
-  try {
-    const { data: profile } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .single()
-    if (profile) return profile
-    // Auto-create profile if missing (trigger may have been dropped)
-    const { data: newProfile } = await supabase
-      .from('profiles')
-      .insert({ id: userId, email: fallback.email ?? null, phone: fallback.phone ?? null, full_name: fallback.fullName })
-      .select()
-      .single()
-    return newProfile
-  } catch (err) {
-    console.error('Failed to fetch profile:', err)
+/**
+ * Resolves the signed-in account against the membership allowlist.
+ *
+ * Returns the profile only when the person is an active member. Everyone else
+ * gets their session dropped and a reason handed to the login screen. A
+ * `network` problem keeps the session (so a flaky connection does not log the
+ * whole team out) but still refuses to open the app without a profile.
+ */
+async function resolveMember(user: { id: string; email?: string | null }): Promise<Profile | null> {
+  const membership = await withTimeout(loadMembership(user.id), 7000, 'membership')
+
+  if (membership.status === 'active' && membership.profile) return membership.profile
+
+  if (membership.status === 'unknown') {
+    rememberAuthProblem('network', user.email ?? undefined)
     return null
   }
-}
 
-function profileFallback(u: { email?: string | null; phone?: string | null; user_metadata?: Record<string, any> }) {
-  return {
-    email: u.email ?? null,
-    phone: u.phone ?? null,
-    fullName:
-      (u.user_metadata?.full_name as string | undefined) ||
-      u.phone ||
-      (u.email ? u.email.split('@')[0] : 'Founder'),
+  // Not on the list, or access is switched off — drop the token right away.
+  try {
+    await supabase.auth.signOut()
+  } catch (err) {
+    console.error('Could not sign out a non-member:', err)
   }
+  rememberAuthProblem(
+    membership.status === 'inactive' ? 'inactive' : 'not_invited',
+    user.email ?? undefined
+  )
+  return null
 }
 
 // Race any promise against a timeout so a hung Supabase request
@@ -156,11 +155,7 @@ export default function App() {
         )
         if (!mounted) return
         if (session?.user) {
-          const profile = await withTimeout(
-            fetchProfile(session.user.id, profileFallback(session.user as any)),
-            7000,
-            'fetchProfile'
-          )
+          const profile = await resolveMember(session.user)
           if (mounted) setUser(profile ?? null)
         }
       } catch (err) {
@@ -180,11 +175,7 @@ export default function App() {
       const { data } = supabase.auth.onAuthStateChange(async (_event, session) => {
         try {
           if (session?.user) {
-            const profile = await withTimeout(
-              fetchProfile(session.user.id, profileFallback(session.user as any)),
-              7000,
-              'fetchProfile'
-            )
+            const profile = await resolveMember(session.user)
             if (mounted) setUser(profile ?? null)
           } else {
             if (mounted) setUser(null)
@@ -211,10 +202,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Auth */}
+        {/* Auth - email only, membership is invite-based */}
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/signup" element={<Navigate to="/login" replace />} />
+        <Route path="/forgot-password" element={<Navigate to="/login" replace />} />
 
         {/* App */}
         <Route path="/" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>

@@ -130,7 +130,7 @@ export default function FinancialPerformancePage() {
 
   useEffect(() => {
     loadData()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [])
 
   // Quick date calculations
@@ -375,7 +375,7 @@ export default function FinancialPerformancePage() {
     return (
       <div className="flex flex-col items-center justify-center h-72 gap-3">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" />
-        <p className="text-xs text-gray-400">Loading financial performance…</p>
+        <p className="text-xs text-ink-faint">Loading financial performance…</p>
         {loadError && (
           <div className="text-center">
             <p className="text-xs text-amber-600 mb-2">{loadError}</p>
@@ -403,11 +403,11 @@ export default function FinancialPerformancePage() {
             <div className="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center">
               <TrendingUp className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">
+            <h1 className="text-2xl font-bold text-ink tracking-tight">
               Financial Performance
             </h1>
           </div>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-ink-soft mt-1">
             Automated service line-item P&L, real-time balances, overhead tracking & cash position
           </p>
         </div>
@@ -455,82 +455,82 @@ export default function FinancialPerformancePage() {
         {/* 1. Total Charged */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Total Charged</span>
+            <span className="text-xs text-ink-soft font-medium">Total Charged</span>
             <div className="w-7 h-7 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center">
               <DollarSign className="w-4 h-4" />
             </div>
           </div>
-          <p className="text-xl font-bold text-gray-900">{formatCurrency(totalCharged)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Billed service value</p>
+          <p className="text-xl font-bold text-ink">{formatCurrency(totalCharged)}</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">Billed service value</p>
         </div>
 
         {/* 2. Total Advance Received */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Advance Received</span>
+            <span className="text-xs text-ink-soft font-medium">Advance Received</span>
             <div className="w-7 h-7 rounded-md bg-green-50 text-green-600 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
             </div>
           </div>
           <p className="text-xl font-bold text-green-600">{formatCurrency(totalAdvance)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Actual cash collected</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">Actual cash collected</p>
         </div>
 
         {/* 3. Total Balance / Pending */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Total Pending</span>
+            <span className="text-xs text-ink-soft font-medium">Total Pending</span>
             <div className="w-7 h-7 rounded-md bg-amber-50 text-amber-600 flex items-center justify-center">
               <Clock className="w-4 h-4" />
             </div>
           </div>
           <p className="text-xl font-bold text-amber-600">{formatCurrency(totalBalance)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Uncollected receivables</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">Uncollected receivables</p>
         </div>
 
         {/* 4. Total Service Expenses */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Service Expenses</span>
+            <span className="text-xs text-ink-soft font-medium">Service Expenses</span>
             <div className="w-7 h-7 rounded-md bg-rose-50 text-rose-600 flex items-center justify-center">
               <Briefcase className="w-4 h-4" />
             </div>
           </div>
           <p className="text-xl font-bold text-rose-600">{formatCurrency(totalServiceExpenses)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Direct project delivery costs</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">Direct project delivery costs</p>
         </div>
 
         {/* 5. Total Company Expenses */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Company Expenses</span>
+            <span className="text-xs text-ink-soft font-medium">Company Expenses</span>
             <div className="w-7 h-7 rounded-md bg-purple-50 text-purple-600 flex items-center justify-center">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
           <p className="text-xl font-bold text-purple-600">{formatCurrency(totalCompanyExp)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">General business overhead</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">General business overhead</p>
         </div>
 
         {/* 6. Total Expenses (Service + Company) */}
         <div className="card p-4 hover:shadow-sm transition-shadow">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs text-gray-500 font-medium">Total Outflows</span>
+            <span className="text-xs text-ink-soft font-medium">Total Outflows</span>
             <div className="w-7 h-7 rounded-md bg-red-50 text-red-600 flex items-center justify-center">
               <TrendingDown className="w-4 h-4" />
             </div>
           </div>
           <p className="text-xl font-bold text-red-600">{formatCurrency(totalExpenses)}</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Service + Company costs</p>
+          <p className="text-[11px] text-ink-faint mt-0.5">Service + Company costs</p>
         </div>
 
         {/* 7. Net Business Profit */}
         <div className="card p-4 hover:shadow-sm transition-shadow bg-gradient-to-br from-white to-emerald-50/40">
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1">
-              <span className="text-xs text-gray-700 font-semibold">Net Profit</span>
+              <span className="text-xs text-ink-soft font-semibold">Net Profit</span>
               <span
-                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                className="text-ink-faint hover:text-ink-soft cursor-pointer"
                 title="Net Profit = Total Charged (₹) - Total Outflows (Service + Company Expenses)"
               >
                 <HelpCircle className="w-3 h-3" />
@@ -543,7 +543,7 @@ export default function FinancialPerformancePage() {
           <p className={`text-xl font-bold ${netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
             {formatCurrency(netProfit)}
           </p>
-          <p className="text-[11px] text-gray-500 mt-0.5">
+          <p className="text-[11px] text-ink-soft mt-0.5">
             Gross: {formatCurrency(grossProfit)}
           </p>
         </div>
@@ -552,9 +552,9 @@ export default function FinancialPerformancePage() {
         <div className="card p-4 hover:shadow-sm transition-shadow bg-gradient-to-br from-white to-brand-50/40">
           <div className="flex items-center justify-between mb-1">
             <div className="flex items-center gap-1">
-              <span className="text-xs text-gray-700 font-semibold">Cash In-Hand</span>
+              <span className="text-xs text-ink-soft font-semibold">Cash In-Hand</span>
               <span
-                className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                className="text-ink-faint hover:text-ink-soft cursor-pointer"
                 title="Cash In-Hand = Advance Collected (₹) - Total Expenses Paid Out (₹)"
               >
                 <HelpCircle className="w-3 h-3" />
@@ -567,7 +567,7 @@ export default function FinancialPerformancePage() {
           <p className={`text-xl font-bold ${cashInHand >= 0 ? 'text-brand-700' : 'text-red-600'}`}>
             {formatCurrency(cashInHand)}
           </p>
-          <p className="text-[11px] text-gray-500 mt-0.5">
+          <p className="text-[11px] text-ink-soft mt-0.5">
             Advance - Total Outflows
           </p>
         </div>
@@ -584,8 +584,8 @@ export default function FinancialPerformancePage() {
                 <ArrowLeftRight className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="font-semibold text-gray-900 text-sm">Bank ↔ Books Reconciliation</h2>
-                <p className="text-[11px] text-gray-500">Why Axis balance and book in-hand differ - live computed, must sum to zero</p>
+                <h2 className="font-semibold text-ink text-sm">Bank ↔ Books Reconciliation</h2>
+                <p className="text-[11px] text-ink-soft">Why Axis balance and book in-hand differ - live computed, must sum to zero</p>
               </div>
             </div>
             <a href="/reconciliation" className="text-xs text-brand-600 hover:underline font-medium flex items-center gap-1">
@@ -593,33 +593,33 @@ export default function FinancialPerformancePage() {
             </a>
           </div>
           <div className="grid grid-cols-3 gap-3 text-center mb-3">
-            <div className="bg-white rounded-lg border border-gray-200 p-2.5">
-              <p className="text-[10px] text-gray-500 uppercase">Axis Closing</p>
-              <p className="text-base font-bold text-gray-900 font-mono">{formatCurrency(bankClosing!)}</p>
+            <div className="bg-white rounded-lg border border-ink/10 p-2.5">
+              <p className="text-[10px] text-ink-soft uppercase">Axis Closing</p>
+              <p className="text-base font-bold text-ink font-mono">{formatCurrency(bankClosing!)}</p>
             </div>
-            <div className="bg-white rounded-lg border border-gray-200 p-2.5">
-              <p className="text-[10px] text-gray-500 uppercase">Book In-Hand</p>
+            <div className="bg-white rounded-lg border border-ink/10 p-2.5">
+              <p className="text-[10px] text-ink-soft uppercase">Book In-Hand</p>
               <p className="text-base font-bold text-brand-700 font-mono">{formatCurrency(cashInHand)}</p>
             </div>
             <div className={`rounded-lg border p-2.5 ${Math.abs(reconDeltas ?? 0) < 100 ? 'bg-green-50 border-green-200' : 'bg-amber-50 border-amber-200'}`}>
-              <p className="text-[10px] text-gray-500 uppercase">Difference</p>
-              <p className={`text-base font-bold font-mono ${reconDiff >= 0 ? 'text-gray-900' : 'text-red-600'}`}>
+              <p className="text-[10px] text-ink-soft uppercase">Difference</p>
+              <p className={`text-base font-bold font-mono ${reconDiff >= 0 ? 'text-ink' : 'text-red-600'}`}>
                 {reconDiff >= 0 ? '+' : ''}{formatCurrency(reconDiff)}
               </p>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-            <div className="bg-white rounded-lg border border-gray-100 px-3 py-2 flex items-center justify-between">
-              <span className="text-gray-500">Pre-bank net <span className="text-gray-400">(in books, before Axis)</span></span>
-              <span className="font-mono font-semibold text-gray-800">{preBankNet >= 0 ? '+' : ''}{formatCurrency(preBankNet)}</span>
+            <div className="bg-white rounded-lg border border-ink/10 px-3 py-2 flex items-center justify-between">
+              <span className="text-ink-soft">Pre-bank net <span className="text-ink-faint">(in books, before Axis)</span></span>
+              <span className="font-mono font-semibold text-ink">{preBankNet >= 0 ? '+' : ''}{formatCurrency(preBankNet)}</span>
             </div>
-            <div className="bg-white rounded-lg border border-gray-100 px-3 py-2 flex items-center justify-between">
-              <span className="text-gray-500">Bank-only flows <span className="text-gray-400">(capital, personal)</span></span>
-              <span className="font-mono font-semibold text-gray-800">{bankOnly >= 0 ? '+' : ''}{formatCurrency(bankOnly)}</span>
+            <div className="bg-white rounded-lg border border-ink/10 px-3 py-2 flex items-center justify-between">
+              <span className="text-ink-soft">Bank-only flows <span className="text-ink-faint">(capital, personal)</span></span>
+              <span className="font-mono font-semibold text-ink">{bankOnly >= 0 ? '+' : ''}{formatCurrency(bankOnly)}</span>
             </div>
-            <div className="bg-white rounded-lg border border-gray-100 px-3 py-2 flex items-center justify-between">
-              <span className="text-gray-500">Timing/source diff <span className="text-gray-400">(review)</span></span>
-              <span className="font-mono font-semibold text-gray-800">{(reconDeltas ?? 0) >= 0 ? '+' : ''}{formatCurrency(reconDeltas ?? 0)}</span>
+            <div className="bg-white rounded-lg border border-ink/10 px-3 py-2 flex items-center justify-between">
+              <span className="text-ink-soft">Timing/source diff <span className="text-ink-faint">(review)</span></span>
+              <span className="font-mono font-semibold text-ink">{(reconDeltas ?? 0) >= 0 ? '+' : ''}{formatCurrency(reconDeltas ?? 0)}</span>
             </div>
           </div>
         </div>
@@ -628,19 +628,19 @@ export default function FinancialPerformancePage() {
       {/* ───────────────────────────────────────── */}
       {/* TABS: Financial Entries vs Company Expenses */}
       {/* ───────────────────────────────────────── */}
-      <div className="border-b border-gray-200 flex items-center justify-between">
+      <div className="border-b border-ink/10 flex items-center justify-between">
         <div className="flex space-x-6">
           <button
             onClick={() => setActiveTab('services')}
             className={`pb-3 text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 ${
               activeTab === 'services'
                 ? 'border-brand-600 text-brand-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                : 'border-transparent text-ink-soft hover:text-ink-soft'
             }`}
           >
             <Briefcase className="w-4 h-4" />
             <span>Service Financial Entries</span>
-            <span className="px-2 py-0.5 rounded-full text-xs bg-gray-100 text-gray-600 font-medium">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-cream-dark text-ink-soft font-medium">
               {filteredEntries.length}
             </span>
           </button>
@@ -650,12 +650,12 @@ export default function FinancialPerformancePage() {
             className={`pb-3 text-sm font-semibold flex items-center gap-2 transition-colors border-b-2 ${
               activeTab === 'company'
                 ? 'border-brand-600 text-brand-600'
-                : 'border-transparent text-gray-500 hover:text-gray-700'
+                : 'border-transparent text-ink-soft hover:text-ink-soft'
             }`}
           >
             <Building2 className="w-4 h-4" />
             <span>Company Expenses</span>
-            <span className="px-2 py-0.5 rounded-full text-xs bg-gray-100 text-gray-600 font-medium">
+            <span className="px-2 py-0.5 rounded-full text-xs bg-cream-dark text-ink-soft font-medium">
               {filteredCompanyExpenses.length}
             </span>
           </button>
@@ -669,7 +669,7 @@ export default function FinancialPerformancePage() {
         {/* Row 1: Search & Quick Date Presets */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-faint" />
             <input
               type="text"
               className="input pl-9 text-xs"
@@ -680,7 +680,7 @@ export default function FinancialPerformancePage() {
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs text-gray-400 mr-1 flex items-center gap-1">
+            <span className="text-xs text-ink-faint mr-1 flex items-center gap-1">
               <Filter className="w-3.5 h-3.5" /> Date:
             </span>
             {(['all', 'today', 'week', 'month', 'last_month', 'year'] as QuickDateRange[]).map(
@@ -691,7 +691,7 @@ export default function FinancialPerformancePage() {
                   className={`text-xs px-2.5 py-1 rounded-md font-medium transition-colors ${
                     quickDate === preset
                       ? 'bg-brand-600 text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      : 'bg-cream-dark text-ink-soft hover:bg-ink/10'
                   }`}
                 >
                   {preset === 'all'
@@ -712,9 +712,9 @@ export default function FinancialPerformancePage() {
         </div>
 
         {/* Row 2: Granular Filters (Dropdowns & Custom Dates) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2 border-t border-gray-100">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 pt-2 border-t border-ink/10">
           <div>
-            <label className="text-[11px] text-gray-400 block mb-0.5">Date From</label>
+            <label className="text-[11px] text-ink-faint block mb-0.5">Date From</label>
             <input
               type="date"
               className="input text-xs py-1 px-2"
@@ -727,7 +727,7 @@ export default function FinancialPerformancePage() {
           </div>
 
           <div>
-            <label className="text-[11px] text-gray-400 block mb-0.5">Date To</label>
+            <label className="text-[11px] text-ink-faint block mb-0.5">Date To</label>
             <input
               type="date"
               className="input text-xs py-1 px-2"
@@ -742,7 +742,7 @@ export default function FinancialPerformancePage() {
           {activeTab === 'services' && (
             <>
               <div>
-                <label className="text-[11px] text-gray-400 block mb-0.5">Filter by Client</label>
+                <label className="text-[11px] text-ink-faint block mb-0.5">Filter by Client</label>
                 <select
                   className="input text-xs py-1 px-2"
                   value={clientFilter}
@@ -758,7 +758,7 @@ export default function FinancialPerformancePage() {
               </div>
 
               <div>
-                <label className="text-[11px] text-gray-400 block mb-0.5">Filter by Service</label>
+                <label className="text-[11px] text-ink-faint block mb-0.5">Filter by Service</label>
                 <select
                   className="input text-xs py-1 px-2"
                   value={serviceFilter}
@@ -774,7 +774,7 @@ export default function FinancialPerformancePage() {
               </div>
 
               <div>
-                <label className="text-[11px] text-gray-400 block mb-0.5">Payment Status</label>
+                <label className="text-[11px] text-ink-faint block mb-0.5">Payment Status</label>
                 <select
                   className="input text-xs py-1 px-2"
                   value={paymentStatus}
@@ -796,11 +796,11 @@ export default function FinancialPerformancePage() {
       {/* ───────────────────────────────────────── */}
       {activeTab === 'services' ? (
         <div className="card overflow-hidden">
-          <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
-            <h2 className="font-semibold text-gray-900 text-sm">
+          <div className="px-5 py-4 border-b border-ink/10 flex items-center justify-between">
+            <h2 className="font-semibold text-ink text-sm">
               Service Financial Performance Records ({sortedEntries.length})
             </h2>
-            <div className="flex items-center gap-2 text-xs text-gray-500">
+            <div className="flex items-center gap-2 text-xs text-ink-soft">
               <span>Sort by:</span>
               <select
                 className="input py-0.5 px-2 text-xs w-auto"
@@ -815,7 +815,7 @@ export default function FinancialPerformancePage() {
               </select>
               <button
                 onClick={() => setSortOrder(prev => (prev === 'asc' ? 'desc' : 'asc'))}
-                className="px-2 py-0.5 rounded border border-gray-200 hover:bg-gray-50 font-mono font-bold"
+                className="px-2 py-0.5 rounded border border-ink/10 hover:bg-cream-dark/60 font-mono font-bold"
               >
                 {sortOrder === 'asc' ? '↑' : '↓'}
               </button>
@@ -824,7 +824,7 @@ export default function FinancialPerformancePage() {
 
           <div className="overflow-x-auto max-h-[65vh] overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
+              <thead className="bg-cream-dark/60 border-b border-ink/10 text-ink-soft uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
                 <tr>
                   <th className="px-3.5 py-3 text-center w-12">#</th>
                   <th className="px-3.5 py-3">Date</th>
@@ -840,10 +840,10 @@ export default function FinancialPerformancePage() {
                   <th className="px-3.5 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ink/10">
                 {sortedEntries.length === 0 ? (
                   <tr>
-                    <td colSpan={12} className="text-center py-12 text-gray-400">
+                    <td colSpan={12} className="text-center py-12 text-ink-faint">
                       <div className="flex flex-col items-center gap-2">
                         <FileSpreadsheet className="w-8 h-8 text-gray-300" />
                         <p className="text-sm font-medium">No financial entries match your filters.</p>
@@ -866,11 +866,11 @@ export default function FinancialPerformancePage() {
                     const isFullyPaid = balance === 0
 
                     return (
-                      <tr key={entry.id} className="hover:bg-brand-50/50 even:bg-gray-50/60 transition-colors">
-                        <td className="px-3.5 py-3 text-center text-gray-400 font-mono">
+                      <tr key={entry.id} className="hover:bg-brand-50/50 even:bg-cream-dark/60/60 transition-colors">
+                        <td className="px-3.5 py-3 text-center text-ink-faint font-mono">
                           {index + 1}
                         </td>
-                        <td className="px-3.5 py-3 whitespace-nowrap text-gray-600">
+                        <td className="px-3.5 py-3 whitespace-nowrap text-ink-soft">
                           {formatDate(entry.entry_date)}
                           {entry.entry_date < '2026-03-12' && (
                             <span className="ml-1.5 badge bg-slate-200 text-slate-600 text-[10px] py-0" title="Work done & paid before the Axis account was opened">
@@ -878,23 +878,23 @@ export default function FinancialPerformancePage() {
                             </span>
                           )}
                         </td>
-                        <td className="px-3.5 py-3 font-medium text-gray-900 whitespace-nowrap">
+                        <td className="px-3.5 py-3 font-medium text-ink whitespace-nowrap">
                           {entry.client?.company_name || '-'}
                         </td>
-                        <td className="px-3.5 py-3 text-gray-500 whitespace-nowrap">
+                        <td className="px-3.5 py-3 text-ink-soft whitespace-nowrap">
                           {entry.project?.name || (entry.project as any)?.title || (
                             <span className="text-gray-300 italic">General</span>
                           )}
                         </td>
                         <td className="px-3.5 py-3">
-                          <span className="badge bg-gray-100 text-gray-700 font-medium">
+                          <span className="badge bg-cream-dark text-ink-soft font-medium">
                             {entry.service_name}
                           </span>
                         </td>
                         <td className="px-3.5 py-3 text-right text-rose-600 font-mono font-medium whitespace-nowrap">
                           {formatCurrency(entry.expense_amount)}
                         </td>
-                        <td className="px-3.5 py-3 text-right text-gray-900 font-mono font-semibold whitespace-nowrap">
+                        <td className="px-3.5 py-3 text-right text-ink font-mono font-semibold whitespace-nowrap">
                           {formatCurrency(entry.charged_amount)}
                         </td>
                         <td className="px-3.5 py-3 text-right text-green-600 font-mono font-medium whitespace-nowrap">
@@ -916,7 +916,7 @@ export default function FinancialPerformancePage() {
                             {formatCurrency(profit)}
                           </span>
                         </td>
-                        <td className="px-3.5 py-3 text-gray-500 max-w-xs truncate" title={entry.remarks || ''}>
+                        <td className="px-3.5 py-3 text-ink-soft max-w-xs truncate" title={entry.remarks || ''}>
                           {entry.remarks || '-'}
                         </td>
                         <td className="px-3.5 py-3 text-right whitespace-nowrap">
@@ -926,14 +926,14 @@ export default function FinancialPerformancePage() {
                                 setSelectedEntry(entry)
                                 setEntryModalOpen(true)
                               }}
-                              className="p-1 rounded text-gray-400 hover:text-brand-600 hover:bg-gray-100"
+                              className="p-1 rounded text-ink-faint hover:text-brand-600 hover:bg-cream-dark"
                               title="Edit Entry"
                             >
                               <Edit2 className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleDeleteEntry(entry.id)}
-                              className="p-1 rounded text-gray-400 hover:text-red-600 hover:bg-gray-100"
+                              className="p-1 rounded text-ink-faint hover:text-red-600 hover:bg-cream-dark"
                               title="Delete Entry"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -948,7 +948,7 @@ export default function FinancialPerformancePage() {
 
               {/* Table Footer Totals */}
               {sortedEntries.length > 0 && (
-                <tfoot className="bg-gray-50 border-t-2 border-gray-200 font-bold text-gray-900">
+                <tfoot className="bg-cream-dark/60 border-t-2 border-ink/10 font-bold text-ink">
                   <tr>
                     <td colSpan={5} className="px-3.5 py-3 text-right uppercase tracking-wider text-xs">
                       Filtered Totals:
@@ -956,7 +956,7 @@ export default function FinancialPerformancePage() {
                     <td className="px-3.5 py-3 text-right text-rose-600 font-mono">
                       {formatCurrency(totalServiceExpenses)}
                     </td>
-                    <td className="px-3.5 py-3 text-right text-gray-900 font-mono">
+                    <td className="px-3.5 py-3 text-right text-ink font-mono">
                       {formatCurrency(totalCharged)}
                     </td>
                     <td className="px-3.5 py-3 text-right text-green-600 font-mono">
@@ -972,7 +972,7 @@ export default function FinancialPerformancePage() {
                     >
                       {formatCurrency(grossProfit)}
                     </td>
-                    <td colSpan={2} className="px-3.5 py-3 text-gray-400 font-normal text-[11px]">
+                    <td colSpan={2} className="px-3.5 py-3 text-ink-faint font-normal text-[11px]">
                       Gross Service Profit
                     </td>
                   </tr>
@@ -986,17 +986,17 @@ export default function FinancialPerformancePage() {
         /* TAB CONTENT: COMPANY EXPENSES TABLE */
         /* ───────────────────────────────────────── */
         <div className="card overflow-hidden">
-          <div className="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+          <div className="px-5 py-4 border-b border-ink/10 flex items-center justify-between">
             <div>
-              <h2 className="font-semibold text-gray-900 text-sm">
+              <h2 className="font-semibold text-ink text-sm">
                 Company Operational Expenses & Overheads ({filteredCompanyExpenses.length})
               </h2>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-ink-soft">
                 General business expenses (Domain, Mailbox, Meeting, Return Filing, CA Charges, etc.)
               </p>
             </div>
             <div className="text-right">
-              <span className="text-xs text-gray-500 font-medium">Total Company Expenses: </span>
+              <span className="text-xs text-ink-soft font-medium">Total Company Expenses: </span>
               <span className="text-sm font-bold text-purple-700 font-mono">
                 {formatCurrency(totalCompanyExp)}
               </span>
@@ -1005,7 +1005,7 @@ export default function FinancialPerformancePage() {
 
           <div className="overflow-x-auto max-h-[65vh] overflow-y-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gray-50 border-b border-gray-200 text-gray-500 uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
+              <thead className="bg-cream-dark/60 border-b border-ink/10 text-ink-soft uppercase tracking-wider font-semibold sticky top-0 z-10 shadow-sm">
                 <tr>
                   <th className="px-4 py-3 text-center w-12">#</th>
                   <th className="px-4 py-3">Date</th>
@@ -1016,10 +1016,10 @@ export default function FinancialPerformancePage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-ink/10">
                 {filteredCompanyExpenses.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="text-center py-12 text-gray-400">
+                    <td colSpan={7} className="text-center py-12 text-ink-faint">
                       <div className="flex flex-col items-center gap-2">
                         <Building2 className="w-8 h-8 text-gray-300" />
                         <p className="text-sm font-medium">No company expenses recorded yet.</p>
@@ -1037,11 +1037,11 @@ export default function FinancialPerformancePage() {
                   </tr>
                 ) : (
                   filteredCompanyExpenses.map((ce, index) => (
-                    <tr key={ce.id} className="hover:bg-brand-50/50 even:bg-gray-50/60 transition-colors">
-                      <td className="px-4 py-3 text-center text-gray-400 font-mono">
+                    <tr key={ce.id} className="hover:bg-brand-50/50 even:bg-cream-dark/60/60 transition-colors">
+                      <td className="px-4 py-3 text-center text-ink-faint font-mono">
                         {index + 1}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap text-gray-600">
+                      <td className="px-4 py-3 whitespace-nowrap text-ink-soft">
                         {formatDate(ce.expense_date)}
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
@@ -1049,11 +1049,11 @@ export default function FinancialPerformancePage() {
                           {ce.category}
                         </span>
                       </td>
-                      <td className="px-4 py-3 font-medium text-gray-900">{ce.description}</td>
+                      <td className="px-4 py-3 font-medium text-ink">{ce.description}</td>
                       <td className="px-4 py-3 text-right font-mono font-bold text-purple-700 whitespace-nowrap">
                         {formatCurrency(ce.amount)}
                       </td>
-                      <td className="px-4 py-3 text-gray-500 max-w-xs truncate" title={ce.remarks || ''}>
+                      <td className="px-4 py-3 text-ink-soft max-w-xs truncate" title={ce.remarks || ''}>
                         {ce.remarks || '-'}
                       </td>
                       <td className="px-4 py-3 text-right whitespace-nowrap">
@@ -1063,14 +1063,14 @@ export default function FinancialPerformancePage() {
                               setSelectedCompanyExpense(ce)
                               setCompanyModalOpen(true)
                             }}
-                            className="p-1 rounded text-gray-400 hover:text-brand-600 hover:bg-gray-100"
+                            className="p-1 rounded text-ink-faint hover:text-brand-600 hover:bg-cream-dark"
                             title="Edit Expense"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => handleDeleteCompanyExpense(ce.id)}
-                            className="p-1 rounded text-gray-400 hover:text-red-600 hover:bg-gray-100"
+                            className="p-1 rounded text-ink-faint hover:text-red-600 hover:bg-cream-dark"
                             title="Delete Expense"
                           >
                             <Trash2 className="w-3.5 h-3.5" />

@@ -60,8 +60,8 @@ export const SERVICE_PRESETS: ServicePreset[] = [
     name: 'GitHub',
     category: 'Repository',
     defaultUrl: 'https://github.com/login',
-    color: 'text-gray-900',
-    bgColor: 'bg-gray-100',
+    color: 'text-ink',
+    bgColor: 'bg-cream-dark',
     borderColor: 'border-gray-300',
   },
   {
@@ -132,9 +132,9 @@ export const SERVICE_PRESETS: ServicePreset[] = [
     name: 'Other',
     category: 'Other',
     defaultUrl: '',
-    color: 'text-gray-700',
-    bgColor: 'bg-gray-100',
-    borderColor: 'border-gray-200',
+    color: 'text-ink-soft',
+    bgColor: 'bg-cream-dark',
+    borderColor: 'border-ink/10',
   },
 ]
 

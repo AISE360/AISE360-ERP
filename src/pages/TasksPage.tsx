@@ -1,11 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { CalendarDays, CheckSquare, Pencil, Plus, Search, Trash2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-import { formatDate, getStatusColor, getPriorityColor } from '@/lib/utils'
-import { Plus, Search } from 'lucide-react'
+import { formatDate, getPriorityColor, getStatusColor, getInitials } from '@/lib/utils'
 import type { Task } from '@/types'
+import TaskModal from '@/components/tasks/TaskModal'
+import PageHeader from '@/components/ui/PageHeader'
+import EmptyState from '@/components/ui/EmptyState'
+import { Skeleton } from '@/components/ui/Skeleton'
 
 type ProjectOption = { id: string; name: string }
-import TaskModal from '@/components/tasks/TaskModal'
+
+const STATUS_FILTERS = [
+  { value: 'all', label: 'All' },
+  { value: 'todo', label: 'Todo' },
+  { value: 'in-progress', label: 'In progress' },
+  { value: 'testing', label: 'Testing' },
+  { value: 'done', label: 'Done' },
+]
+
+function isOverdue(dueDate?: string | null) {
+  if (!dueDate) return false
+  const due = new Date(dueDate)
+  due.setHours(0, 0, 0, 0)
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  return due.getTime() < today.getTime()
+}
 
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([])
@@ -19,7 +39,10 @@ export default function TasksPage() {
 
   const load = async () => {
     const [{ data: t }, { data: p }] = await Promise.all([
-      supabase.from('tasks').select('*, assignee:profiles(*), project:projects(name)').order('created_at', { ascending: false }),
+      supabase
+        .from('tasks')
+        .select('*, assignee:profiles(*), project:projects(name)')
+        .order('created_at', { ascending: false }),
       supabase.from('projects').select('id, name').eq('status', 'active'),
     ])
     setTasks((t as any) ?? [])
@@ -27,14 +50,28 @@ export default function TasksPage() {
     setLoading(false)
   }
 
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    load()
+  }, [])
 
-  const filtered = tasks.filter(t => {
-    const matchSearch = t.title.toLowerCase().includes(search.toLowerCase())
-    const matchStatus = statusFilter === 'all' || t.status === statusFilter
-    const matchProject = projectFilter === 'all' || t.project_id === projectFilter
-    return matchSearch && matchStatus && matchProject
-  })
+  const filtered = useMemo(
+    () =>
+      tasks.filter((task) => {
+        const matchesSearch = task.title.toLowerCase().includes(search.toLowerCase())
+        const matchesStatus = statusFilter === 'all' || task.status === statusFilter
+        const matchesProject = projectFilter === 'all' || task.project_id === projectFilter
+        return matchesSearch && matchesStatus && matchesProject
+      }),
+    [tasks, search, statusFilter, projectFilter]
+  )
+
+  const counts = useMemo(
+    () => ({
+      open: tasks.filter((t) => t.status !== 'done').length,
+      done: tasks.filter((t) => t.status === 'done').length,
+    }),
+    [tasks]
+  )
 
   const deleteTask = async (id: string) => {
     if (!confirm('Delete this task?')) return
@@ -42,90 +79,202 @@ export default function TasksPage() {
     load()
   }
 
-  if (loading) return <div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600" /></div>
-
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-gray-900">Tasks</h1>
-        <button onClick={() => { setEditTask(undefined); setShowModal(true) }} className="btn-primary flex items-center gap-2">
-          <Plus className="w-4 h-4" /> New Task
-        </button>
-      </div>
+    <div className="mx-auto max-w-7xl space-y-5 sm:space-y-6">
+      <PageHeader
+        eyebrow={`${counts.open} open · ${counts.done} done`}
+        title="Tasks"
+        subtitle="Everything in flight, who owns it and when it is due."
+        actions={
+          <button
+            onClick={() => {
+              setEditTask(undefined)
+              setShowModal(true)
+            }}
+            className="btn-primary flex items-center gap-2 text-sm"
+          >
+            <Plus className="h-4 w-4" />
+            New task
+          </button>
+        }
+      />
 
-      <div className="flex gap-3 flex-wrap">
-        <div className="relative flex-1 min-w-48">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-          <input className="input pl-9" placeholder="Search tasks..." value={search} onChange={e => setSearch(e.target.value)} />
+      <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+        <div className="relative w-full xl:max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-faint" />
+          <input
+            className="input py-2.5 pl-9"
+            placeholder="Search tasks…"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search tasks"
+          />
         </div>
-        <select className="input w-auto" value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
-          <option value="all">All Status</option>
-          <option value="todo">Todo</option>
-          <option value="in-progress">In Progress</option>
-          <option value="testing">Testing</option>
-          <option value="done">Done</option>
-        </select>
-        <select className="input w-auto" value={projectFilter} onChange={e => setProjectFilter(e.target.value)}>
-          <option value="all">All Projects</option>
-          {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="seg no-scrollbar overflow-x-auto">
+            {STATUS_FILTERS.map((filter) => (
+              <button
+                key={filter.value}
+                onClick={() => setStatusFilter(filter.value)}
+                className={`seg-btn whitespace-nowrap ${statusFilter === filter.value ? 'seg-btn-active' : ''}`}
+                aria-pressed={statusFilter === filter.value}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+          <select
+            className="input w-auto py-2"
+            value={projectFilter}
+            onChange={(event) => setProjectFilter(event.target.value)}
+            aria-label="Filter by project"
+          >
+            <option value="all">All projects</option>
+            {projects.map((project) => (
+              <option key={project.id} value={project.id}>
+                {project.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      <div className="card overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-gray-50 border-b border-gray-200">
-            <tr>
-              {['Task', 'Project', 'Assignee', 'Priority', 'Status', 'Due Date', ''].map(h => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-medium text-gray-500 uppercase tracking-wide">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {filtered.map(task => (
-              <tr key={task.id} className="hover:bg-gray-50 transition-colors">
-                <td className="px-4 py-3">
-                  <p className="text-sm font-medium text-gray-900">{task.title}</p>
-                  {task.description && <p className="text-xs text-gray-500 truncate max-w-xs">{task.description}</p>}
-                </td>
-                <td className="px-4 py-3 text-sm text-gray-600">
-                  {(task as any).project?.name ?? '—'}
-                </td>
-                <td className="px-4 py-3 text-sm text-gray-600">
-                  {(task as any).assignee?.full_name ?? '—'}
-                </td>
-                <td className="px-4 py-3">
-                  <span className={`badge ${getPriorityColor(task.priority)}`}>{task.priority}</span>
-                </td>
-                <td className="px-4 py-3">
-                  <span className={`badge ${getStatusColor(task.status)}`}>{task.status}</span>
-                </td>
-                <td className="px-4 py-3 text-sm text-gray-600">
-                  {task.due_date ? formatDate(task.due_date) : '—'}
-                </td>
-                <td className="px-4 py-3">
-                  <div className="flex gap-2">
-                    <button
-                      onClick={() => { setEditTask(task); setShowModal(true) }}
-                      className="text-xs text-brand-600 hover:underline"
-                    >Edit</button>
-                    <button onClick={() => deleteTask(task.id)} className="text-xs text-red-500 hover:underline">Del</button>
-                  </div>
-                </td>
-              </tr>
+      {loading ? (
+        <div className="table-shell p-4">
+          <div className="space-y-3">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div key={index} className="flex items-center gap-4">
+                <Skeleton className="h-9 flex-1" />
+                <Skeleton className="h-9 w-28" />
+                <Skeleton className="h-9 w-20" />
+              </div>
             ))}
-            {filtered.length === 0 && (
-              <tr><td colSpan={7} className="text-center py-10 text-gray-400">No tasks found</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </div>
+      ) : filtered.length === 0 ? (
+        <EmptyState
+          icon={CheckSquare}
+          title={tasks.length === 0 ? 'No tasks yet' : 'No tasks match this view'}
+          hint={
+            tasks.length === 0
+              ? 'Add the first task so the team can see what needs doing.'
+              : 'Clear the filters or search for something else.'
+          }
+          action={
+            tasks.length === 0 ? (
+              <button onClick={() => setShowModal(true)} className="btn-primary text-sm">
+                New task
+              </button>
+            ) : undefined
+          }
+        />
+      ) : (
+        <div className="table-shell overflow-x-auto">
+          <table className="data-table min-w-[820px]">
+            <thead>
+              <tr>
+                {['Task', 'Project', 'Assignee', 'Priority', 'Status', 'Due', ''].map((heading) => (
+                  <th key={heading}>{heading}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((task) => {
+                const assignee = (task as any).assignee as { full_name?: string } | null
+                const projectName = (task as any).project?.name as string | undefined
+                const overdue = isOverdue(task.due_date) && task.status !== 'done'
+                return (
+                  <tr key={task.id}>
+                    <td className="max-w-[22rem]">
+                      <p className="truncate text-[13px] font-extrabold text-ink">{task.title}</p>
+                      {task.description && (
+                        <p className="truncate text-[11px] font-semibold text-ink-faint">
+                          {task.description}
+                        </p>
+                      )}
+                    </td>
+                    <td className="whitespace-nowrap text-xs font-semibold text-ink-soft">
+                      {projectName ?? '—'}
+                    </td>
+                    <td>
+                      {assignee?.full_name ? (
+                        <span className="flex items-center gap-2">
+                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-100 text-[9px] font-extrabold text-cobalt">
+                            {getInitials(assignee.full_name)}
+                          </span>
+                          <span className="whitespace-nowrap text-xs font-semibold text-ink-soft">
+                            {assignee.full_name}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="text-xs font-semibold text-ink-faint">Unassigned</span>
+                      )}
+                    </td>
+                    <td>
+                      <span className={`badge text-[9px] uppercase ${getPriorityColor(task.priority)}`}>
+                        {task.priority}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`badge text-[9px] uppercase ${getStatusColor(task.status)}`}>
+                        {task.status}
+                      </span>
+                    </td>
+                    <td
+                      className={`whitespace-nowrap text-xs font-bold ${
+                        overdue ? 'text-red-600' : 'text-ink-soft'
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <CalendarDays className="h-3.5 w-3.5 opacity-60" />
+                        {task.due_date ? formatDate(task.due_date) : '—'}
+                        {overdue && (
+                          <span className="rounded-full bg-red-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase">
+                            late
+                          </span>
+                        )}
+                      </span>
+                    </td>
+                    <td>
+                      <div className="flex items-center justify-end gap-1">
+                        <button
+                          onClick={() => {
+                            setEditTask(task)
+                            setShowModal(true)
+                          }}
+                          className="rounded-lg p-1.5 text-ink-faint transition-colors hover:bg-white hover:text-cobalt"
+                          title="Edit task"
+                          aria-label={`Edit ${task.title}`}
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          onClick={() => deleteTask(task.id)}
+                          className="rounded-lg p-1.5 text-ink-faint transition-colors hover:bg-white hover:text-red-600"
+                          title="Delete task"
+                          aria-label={`Delete ${task.title}`}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {showModal && (
         <TaskModal
           projectId={projectFilter !== 'all' ? projectFilter : (projects[0]?.id ?? '')}
           task={editTask}
           onClose={() => setShowModal(false)}
-          onSaved={() => { setShowModal(false); load() }}
+          onSaved={() => {
+            setShowModal(false)
+            load()
+          }}
         />
       )}
     </div>

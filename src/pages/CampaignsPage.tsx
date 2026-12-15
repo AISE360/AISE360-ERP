@@ -239,7 +239,7 @@ export default function CampaignsPage() {
       const list = (rows ?? []) as FailedQueueRow[]
       // attach campaign subject for context (best-effort)
       const ids = [...new Set(list.map((r) => r.campaign_id).filter(Boolean))]
-      let subjectById: Record<string, string> = {}
+      const subjectById: Record<string, string> = {}
       if (ids.length > 0) {
         const { data: camps } = await supabase.from('campaigns').select('id, subject').in('id', ids)
         ;(camps ?? []).forEach((c: any) => { subjectById[c.id] = c.subject })
@@ -620,8 +620,8 @@ export default function CampaignsPage() {
             <Megaphone className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Email Campaigns</h1>
-            <p className="text-xs text-gray-500">One-click AISE 360 branded mails to everyone - clients, networking contacts & leads</p>
+            <h1 className="text-2xl font-bold text-ink tracking-tight">Email Campaigns</h1>
+            <p className="text-xs text-ink-soft">One-click AISE 360 branded mails to everyone - clients, networking contacts & leads</p>
           </div>
         </div>
         <div className="flex gap-2">
@@ -645,8 +645,8 @@ export default function CampaignsPage() {
           { label: 'Selected (unique emails)', value: uniqueSelected },
         ].map((s) => (
           <div key={s.label} className="card p-3 text-center">
-            <p className="text-[11px] text-gray-500 uppercase tracking-wide">{s.label}</p>
-            <p className="text-xl font-bold text-gray-900">{s.value}</p>
+            <p className="text-[11px] text-ink-soft uppercase tracking-wide">{s.label}</p>
+            <p className="text-xl font-bold text-ink">{s.value}</p>
           </div>
         ))}
       </div>
@@ -657,7 +657,7 @@ export default function CampaignsPage() {
           {result.failed === 0
             ? <CheckCircle2 className="w-5 h-5 text-green-600" />
             : <XCircle className="w-5 h-5 text-amber-600" />}
-          <p className="text-sm font-semibold text-gray-900">
+          <p className="text-sm font-semibold text-ink">
             {result.sent} sent{result.failed > 0 && `, ${result.failed} failed`}
           </p>
           {result.failures.length > 0 && (
@@ -670,12 +670,12 @@ export default function CampaignsPage() {
 
       {/* Failed retry queue — limit fails land here, retry next day empties it (cycle) */}
       <div className="card overflow-hidden border-amber-200">
-        <div className="px-5 py-4 border-b border-gray-200 flex items-center gap-3 flex-wrap bg-amber-50/60">
+        <div className="px-5 py-4 border-b border-ink/10 flex items-center gap-3 flex-wrap bg-amber-50/60">
           <XCircle className="w-4 h-4 text-amber-600" />
-          <h2 className="font-semibold text-gray-900 text-sm">
+          <h2 className="font-semibold text-ink text-sm">
             Failed Queue {failedLoading ? '(loading...)' : `(${failedQueue.length})`}
           </h2>
-          <p className="text-[11px] text-gray-500">Resend limit fails wait here — retry next day, queue goes empty ✓</p>
+          <p className="text-[11px] text-ink-soft">Resend limit fails wait here — retry next day, queue goes empty ✓</p>
           <div className="ml-auto flex gap-2">
             <button onClick={loadFailedQueue} disabled={failedLoading} className="btn-secondary text-xs !py-1.5">
               {failedLoading ? 'Refreshing...' : 'Refresh'}
@@ -697,22 +697,22 @@ export default function CampaignsPage() {
           </div>
         </div>
         {failedQueue.length === 0 && !failedLoading ? (
-          <p className="px-5 py-4 text-xs text-gray-400 flex items-center gap-2">
+          <p className="px-5 py-4 text-xs text-ink-faint flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-green-500" /> Queue empty — no pending failed mails. New limit-fails will appear here.
           </p>
         ) : (
-          <div className="divide-y divide-gray-100 max-h-64 overflow-y-auto">
+          <div className="divide-y divide-ink/10 max-h-64 overflow-y-auto">
             {failedQueue.slice(0, 200).map((f) => (
               <div key={f.id} className="flex items-center gap-2 px-5 py-2 text-xs">
                 <XCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />
-                <span className="font-medium text-gray-800 truncate">{f.email}</span>
-                <span className="text-gray-400 truncate hidden sm:inline">· {f.name}</span>
+                <span className="font-medium text-ink truncate">{f.email}</span>
+                <span className="text-ink-faint truncate hidden sm:inline">· {f.name}</span>
                 {f.error && <span className="text-red-400 truncate flex-1">· {f.error}</span>}
-                {f.campaign_subject && <span className="ml-auto text-[10px] text-gray-400 truncate max-w-[220px] hidden md:inline">{f.campaign_subject}</span>}
+                {f.campaign_subject && <span className="ml-auto text-[10px] text-ink-faint truncate max-w-[220px] hidden md:inline">{f.campaign_subject}</span>}
               </div>
             ))}
             {failedQueue.length > 200 && (
-              <p className="px-5 py-2 text-[11px] text-gray-400">+ {failedQueue.length - 200} more… export CSV for full list.</p>
+              <p className="px-5 py-2 text-[11px] text-ink-faint">+ {failedQueue.length - 200} more… export CSV for full list.</p>
             )}
           </div>
         )}
@@ -723,31 +723,31 @@ export default function CampaignsPage() {
         <div className="space-y-5">
           <div className="card p-5 space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="font-semibold text-gray-900 text-sm">✉️ Compose Mail</h2>
-              <div className="flex rounded-lg border border-gray-200 overflow-hidden text-xs font-semibold">
-                <button onClick={() => setComposeMode('builder')} className={`px-3 py-1.5 transition-colors ${composeMode === 'builder' ? 'bg-brand-600 text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}>
+              <h2 className="font-semibold text-ink text-sm">✉️ Compose Mail</h2>
+              <div className="flex rounded-lg border border-ink/10 overflow-hidden text-xs font-semibold">
+                <button onClick={() => setComposeMode('builder')} className={`px-3 py-1.5 transition-colors ${composeMode === 'builder' ? 'bg-brand-600 text-white' : 'bg-white text-ink-soft hover:bg-cream-dark/60'}`}>
                   Builder
                 </button>
-                <button onClick={() => setComposeMode('code')} className={`px-3 py-1.5 transition-colors font-mono ${composeMode === 'code' ? 'bg-gray-900 text-white' : 'bg-white text-gray-500 hover:bg-gray-50'}`}>
+                <button onClick={() => setComposeMode('code')} className={`px-3 py-1.5 transition-colors font-mono ${composeMode === 'code' ? 'bg-gray-900 text-white' : 'bg-white text-ink-soft hover:bg-cream-dark/60'}`}>
                   &lt;&gt; Code
                 </button>
               </div>
             </div>
             <div>
-              <label className="label">Subject * <span className="text-gray-400 font-normal">(supports {'{{name}}'} {'{{company}}'})</span></label>
+              <label className="label">Subject * <span className="text-ink-faint font-normal">(supports {'{{name}}'} {'{{company}}'})</span></label>
               <input className="input" value={subject} onChange={(e) => setSubject(e.target.value)} />
             </div>
             {composeMode === 'code' && (
               <div className="space-y-2 rounded-xl border border-gray-900/20 bg-gray-950 p-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[11px] text-ink-faint">
                     Full HTML control - change design, text, sections freely. Keep <code className="bg-gray-800 px-1 rounded text-gray-200">{'{{name}}'}</code> <code className="bg-gray-800 px-1 rounded text-gray-200">{'{{company}}'}</code> for auto-fill.
                   </p>
                   <div className="flex gap-1.5">
                     <button onClick={loadBuilderIntoCode} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-200 hover:bg-gray-700">
                       Load from builder
                     </button>
-                    <button onClick={() => { if (confirm('Clear the code editor?')) setCustomHtml('') }} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-gray-800 text-gray-400 hover:bg-gray-700">
+                    <button onClick={() => { if (confirm('Clear the code editor?')) setCustomHtml('') }} className="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-gray-800 text-ink-faint hover:bg-gray-700">
                       Clear
                     </button>
                   </div>
@@ -760,7 +760,7 @@ export default function CampaignsPage() {
                   value={customHtml}
                   onChange={(e) => setCustomHtml(e.target.value)}
                 />
-                <p className="text-[11px] text-gray-500">{customHtml.length.toLocaleString('en-IN')} characters · preview updates live on the right</p>
+                <p className="text-[11px] text-ink-soft">{customHtml.length.toLocaleString('en-IN')} characters · preview updates live on the right</p>
               </div>
             )}
             {composeMode === 'builder' && (
@@ -783,10 +783,10 @@ export default function CampaignsPage() {
               <label className="label">What AISE Provides (included sections)</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {allServices.map((s) => (
-                  <div key={s.title} className={`flex items-start gap-2 text-xs p-2 rounded-lg border transition-colors ${servicesOn.has(s.title) ? 'border-brand-300 bg-brand-50/50' : 'border-gray-200 opacity-60'}`}>
+                  <div key={s.title} className={`flex items-start gap-2 text-xs p-2 rounded-lg border transition-colors ${servicesOn.has(s.title) ? 'border-brand-300 bg-brand-50/50' : 'border-ink/10 opacity-60'}`}>
                     <label className="flex items-start gap-2 cursor-pointer flex-1 min-w-0">
                       <input type="checkbox" checked={servicesOn.has(s.title)} onChange={() => toggleService(s.title)} className="mt-0.5 accent-brand-600 shrink-0" />
-                      <span className="min-w-0"><strong>{s.title}</strong> {s.custom && <span className="text-[10px] font-bold text-brand-600">· yours</span>}<br /><span className="text-gray-500">{s.desc}</span></span>
+                      <span className="min-w-0"><strong>{s.title}</strong> {s.custom && <span className="text-[10px] font-bold text-brand-600">· yours</span>}<br /><span className="text-ink-soft">{s.desc}</span></span>
                     </label>
                     {s.custom && (
                       <button onClick={() => removeCustomService(s.title)} className="text-gray-300 hover:text-red-500 shrink-0" title={`Remove ${s.title}`}>
@@ -796,8 +796,8 @@ export default function CampaignsPage() {
                   </div>
                 ))}
               </div>
-              <div className="mt-2 rounded-lg border border-dashed border-gray-300 p-2.5 bg-gray-50/60">
-                <p className="text-[11px] font-semibold text-gray-600 mb-1.5">＋ Add your own service (saved, included in mails)</p>
+              <div className="mt-2 rounded-lg border border-dashed border-gray-300 p-2.5 bg-cream-dark/60/60">
+                <p className="text-[11px] font-semibold text-ink-soft mb-1.5">＋ Add your own service (saved, included in mails)</p>
                 <div className="flex flex-col gap-1.5">
                   <input className="input !py-1.5 text-xs" placeholder="Service name - e.g. Domain & Business Email" value={newSvcTitle} onChange={(e) => setNewSvcTitle(e.target.value)} />
                   <div className="flex gap-1.5">
@@ -811,10 +811,10 @@ export default function CampaignsPage() {
 
           <div className="card p-5 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <h2 className="font-semibold text-gray-900 text-sm flex items-center gap-1.5">
+              <h2 className="font-semibold text-ink text-sm flex items-center gap-1.5">
                 <Users className="w-4 h-4 text-brand-600" /> Audience ({uniqueSelected} selected)
               </h2>
-              <label className="flex items-center gap-1.5 text-[11px] text-gray-500 cursor-pointer">
+              <label className="flex items-center gap-1.5 text-[11px] text-ink-soft cursor-pointer">
                 <input type="checkbox" checked={showSelectedOnly} onChange={(e) => setShowSelectedOnly(e.target.checked)} className="accent-brand-600" />
                 Show selected only
               </label>
@@ -830,7 +830,7 @@ export default function CampaignsPage() {
             </div>
             <div className="flex gap-1.5 flex-wrap">
               {(['all', 'Clients', 'Networking', 'Leads'] as const).map((t) => (
-                <button key={t} onClick={() => setSourceTab(t)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${sourceTab === t ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'}`}>
+                <button key={t} onClick={() => setSourceTab(t)} className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${sourceTab === t ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-ink-soft border-ink/10 hover:bg-cream-dark/60'}`}>
                   {t === 'all' ? `All (${audience.length})` : `${t} (${counts[t as keyof typeof counts]})`}
                 </button>
               ))}
@@ -844,7 +844,7 @@ export default function CampaignsPage() {
               return (
                 <div key={group}>
                   <div className="flex items-center justify-between mt-1 mb-1.5">
-                    <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide">
+                    <p className="text-[11px] font-bold text-ink-faint uppercase tracking-wide">
                       {group} ({rows.length}{rows.length !== groupTotal ? ` of ${groupTotal}` : ''})
                     </p>
                     <button onClick={() => selectGroup(group, !groupOn)} className="text-[11px] text-brand-600 hover:underline font-medium">
@@ -859,15 +859,15 @@ export default function CampaignsPage() {
                         <button
                           key={m.key}
                           onClick={() => toggle(m.key)}
-                          className={`flex items-center gap-2.5 p-2.5 rounded-xl border-2 text-left transition-all ${on ? 'border-brand-500 bg-brand-50/60 shadow-sm' : 'border-gray-200 bg-white hover:border-gray-300'}`}
+                          className={`flex items-center gap-2.5 p-2.5 rounded-xl border-2 text-left transition-all ${on ? 'border-brand-500 bg-brand-50/60 shadow-sm' : 'border-ink/10 bg-white hover:border-gray-300'}`}
                         >
-                          <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${on ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                          <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[11px] shrink-0 ${on ? 'bg-brand-600 text-white' : 'bg-cream-dark text-ink-soft'}`}>
                             {initials}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-gray-900 truncate">{m.name}</p>
-                            <p className="text-[11px] text-gray-500 truncate">{m.company}</p>
-                            <p className="text-[11px] text-gray-400 truncate">{m.email}</p>
+                            <p className="text-xs font-semibold text-ink truncate">{m.name}</p>
+                            <p className="text-[11px] text-ink-soft truncate">{m.company}</p>
+                            <p className="text-[11px] text-ink-faint truncate">{m.email}</p>
                           </div>
                           {on
                             ? <CheckCircle2 className="w-5 h-5 text-brand-600 shrink-0" />
@@ -879,18 +879,18 @@ export default function CampaignsPage() {
                 </div>
               )
             })}
-            {filtered.length === 0 && <p className="text-xs text-gray-400 text-center py-6">No audience found. Add clients, networking contacts or leads first.</p>}
+            {filtered.length === 0 && <p className="text-xs text-ink-faint text-center py-6">No audience found. Add clients, networking contacts or leads first.</p>}
           </div>
         </div>
 
         {/* RIGHT: live preview */}
         <div className="space-y-3 xl:sticky xl:top-4">
-          <button onClick={() => setShowPreview(!showPreview)} className="flex items-center gap-1.5 text-xs font-semibold text-gray-700">
+          <button onClick={() => setShowPreview(!showPreview)} className="flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
             <Eye className="w-4 h-4 text-brand-600" /> Live Template Preview
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showPreview ? '' : '-rotate-90'}`} />
           </button>
           {showPreview && (
-            <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm bg-[#111623]">
+            <div className="rounded-xl overflow-hidden border border-ink/10 shadow-sm bg-[#111623]">
               <iframe
                 title="Campaign preview"
                 className="w-full bg-white"
@@ -901,7 +901,7 @@ export default function CampaignsPage() {
               />
             </div>
           )}
-          <p className="text-[11px] text-gray-400 leading-relaxed">
+          <p className="text-[11px] text-ink-faint leading-relaxed">
             Preview shows the exact Resend template design - dark AISE 360 header, services grid, help contacts & footer.
             {'{{name}}'} and {'{{company}}'} in subject/message auto-fill per recipient when sending.
           </p>
@@ -911,17 +911,17 @@ export default function CampaignsPage() {
       {/* History */}
       {history.length > 0 && (
         <div className="card overflow-hidden">
-          <div className="px-5 py-4 border-b border-gray-200">
-            <h2 className="font-semibold text-gray-900 text-sm">Past Campaigns ({history.length})</h2>
+          <div className="px-5 py-4 border-b border-ink/10">
+            <h2 className="font-semibold text-ink text-sm">Past Campaigns ({history.length})</h2>
           </div>
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-ink/10">
             {history.map((c) => (
               <div key={c.id}>
-                <button onClick={() => openHistory(c.id)} className="w-full flex items-center gap-3 px-5 py-3 hover:bg-gray-50 text-left">
+                <button onClick={() => openHistory(c.id)} className="w-full flex items-center gap-3 px-5 py-3 hover:bg-cream-dark/60 text-left">
                   <Megaphone className="w-4 h-4 text-brand-600 shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-900 truncate">{c.subject}</p>
-                    <p className="text-[11px] text-gray-400">{new Date(c.created_at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {c.audience_count} mails</p>
+                    <p className="text-sm font-medium text-ink truncate">{c.subject}</p>
+                    <p className="text-[11px] text-ink-faint">{new Date(c.created_at).toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })} · {c.audience_count} mails</p>
                   </div>
                   <span className="text-xs font-semibold text-green-600">{c.sent_count} sent</span>
                   {c.failed_count > 0 && <span className="text-xs font-semibold text-red-500">{c.failed_count} failed</span>}
@@ -942,17 +942,17 @@ export default function CampaignsPage() {
                 {expanded === c.id && (
                   <div className="px-5 pb-4 pl-12">
                     {expandLoading ? (
-                      <p className="text-xs text-gray-400 flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading...</p>
+                      <p className="text-xs text-ink-faint flex items-center gap-2"><Loader2 className="w-3.5 h-3.5 animate-spin" /> Loading...</p>
                     ) : expandRows.length === 0 ? (
-                      <p className="text-xs text-gray-400">No per-recipient log saved for this campaign.</p>
+                      <p className="text-xs text-ink-faint">No per-recipient log saved for this campaign.</p>
                     ) : (
-                      <div className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-48 overflow-y-auto">
+                      <div className="border border-ink/10 rounded-lg divide-y divide-ink/10 max-h-48 overflow-y-auto">
                         {expandRows.map((r, i) => (
                           <div key={i} className="flex items-center gap-2 px-3 py-1.5 text-xs">
                             {r.status === 'sent'
                               ? <CheckCircle2 className="w-3.5 h-3.5 text-green-500 shrink-0" />
                               : <XCircle className="w-3.5 h-3.5 text-red-500 shrink-0" />}
-                            <span className="font-medium text-gray-800 truncate">{r.email}</span>
+                            <span className="font-medium text-ink truncate">{r.email}</span>
                             {r.error && <span className="text-red-400 truncate">· {r.error}</span>}
                           </div>
                         ))}

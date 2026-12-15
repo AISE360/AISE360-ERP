@@ -8,37 +8,81 @@
   }
   html {
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply bg-cream text-ink font-sans antialiased selection:bg-sunny selection:text-ink;
+    overscroll-behavior-y: none;
   }
   h1, h2, h3, .font-display {
     font-family: 'Bricolage Grotesque', 'Nunito', sans-serif;
     letter-spacing: -0.02em;
+  }
+  /* Visible, consistent keyboard focus across the whole product */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cobalt/70 ring-offset-2 ring-offset-cream;
+  }
+  [type='button'], [type='submit'], button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  img, video {
+    @apply max-w-full;
   }
 }
 
 @layer components {
   /* Chunky ink-bordered cards with hard offset shadow */
   .card {
-    @apply bg-white rounded-2xl border-2 border-ink shadow-card transition-all duration-150 hover:shadow-card-hover hover:-translate-x-0.5 hover:-translate-y-0.5;
+    @apply bg-white rounded-2xl border-2 border-ink transition-all duration-200 ease-spring;
+    box-shadow: 4px 4px 0 0 #161d38;
   }
-  /* Pressable primary button — sunny yellow, Effect 2 */
+  /* Only lift on devices that actually hover — avoids sticky states on touch */
+  @media (hover: hover) {
+    .card:hover {
+      box-shadow: 6px 6px 0 0 #161d38;
+      transform: translate(-1px, -1px);
+    }
+  }
+  /* Card that stays put (dense tables, forms, nested cards) */
+  .card-flat {
+    box-shadow: 4px 4px 0 0 #161d38;
+  }
+  .card-flat:hover {
+    box-shadow: 4px 4px 0 0 #161d38;
+    transform: none;
+  }
+
+  /* Pressable primary button — sunny yellow */
   .btn-primary {
-    @apply bg-sunny text-ink px-5 py-2 rounded-full font-extrabold border-2 border-ink shadow-card transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-card;
+    @apply relative overflow-hidden bg-sunny text-ink px-5 py-2 rounded-full font-extrabold border-2 border-ink shadow-card transition-all duration-150 ease-spring hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card-hover active:translate-x-1 active:translate-y-1 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:hover:shadow-card;
   }
   .btn-secondary {
-    @apply bg-white text-ink px-4 py-2 rounded-full font-bold border-2 border-ink shadow-pop transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+    @apply bg-white text-ink px-4 py-2 rounded-full font-bold border-2 border-ink shadow-pop transition-all duration-150 ease-spring hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold text-ink-soft transition-colors duration-150 hover:bg-white/70 hover:text-ink;
   }
   .btn-danger {
-    @apply bg-red-500 text-white px-4 py-2 rounded-full font-bold border-2 border-ink shadow-pop transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+    @apply bg-red-500 text-white px-4 py-2 rounded-full font-bold border-2 border-ink shadow-pop transition-all duration-150 ease-spring hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-card active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
   .input {
-    @apply w-full px-3 py-2 border-2 border-neutral-200 rounded-xl text-sm font-semibold bg-white text-ink placeholder:text-neutral-400 placeholder:font-normal focus:outline-none focus:border-cobalt focus:ring-2 focus:ring-cobalt/20 hover:border-neutral-300 transition-all duration-150;
+    @apply w-full px-3 py-2 border-2 border-neutral-200 rounded-xl text-sm font-semibold bg-white text-ink placeholder:text-neutral-400 placeholder:font-normal transition-all duration-150 hover:border-neutral-300 focus:outline-none focus:border-cobalt focus:ring-4 focus:ring-cobalt/15 disabled:bg-cream-dark disabled:text-ink-faint;
+  }
+  .input[aria-invalid='true'] {
+    @apply border-red-400 bg-red-50/40 focus:border-red-500 focus:ring-red-500/15;
   }
   .label {
     @apply block text-xs font-extrabold text-ink mb-1 tracking-wide;
   }
+  .hint {
+    @apply text-[11px] font-semibold text-ink-faint;
+  }
+  .field-error {
+    @apply mt-1.5 flex items-start gap-1.5 text-[11px] font-bold text-red-600;
+  }
+
   .badge {
     @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold tracking-wide border border-ink/15 transition-colors;
   }
@@ -55,6 +99,87 @@
   .sticker-sunny {
     @apply bg-sunny text-ink;
   }
+
+  /* Frosted panel for overlays / login card */
+  .glass {
+    @apply border border-white/60 bg-white/85 backdrop-blur-xl;
+  }
+  /* Animated gradient wash used behind the login screen */
+  .aurora {
+    background-image:
+      radial-gradient(at 12% 18%, #2447e0 0px, transparent 42%),
+      radial-gradient(at 84% 12%, #f7739d 0px, transparent 40%),
+      radial-gradient(at 76% 84%, #ffc929 0px, transparent 38%),
+      radial-gradient(at 22% 82%, #2ec4a6 0px, transparent 40%),
+      linear-gradient(135deg, #161d38 0%, #1f2f5e 55%, #161d38 100%);
+    background-size: 180% 180%;
+  }
+
+  /* Loading placeholder */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-ink/[0.07];
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background-image: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  /* Stat tile used on dashboards */
+  .stat-tile {
+    @apply relative overflow-hidden rounded-2xl border-2 border-ink bg-white p-4 sm:p-5 transition-all duration-200 ease-spring;
+    box-shadow: 4px 4px 0 0 #161d38;
+  }
+  @media (hover: hover) {
+    .stat-tile:hover {
+      box-shadow: 6px 6px 0 0 #161d38;
+      transform: translate(-1px, -1px);
+    }
+  }
+
+  .surface-muted {
+    @apply rounded-xl border border-ink/10 bg-cream-dark/70;
+  }
+
+  /* Data tables used across list pages */
+  .table-shell {
+    @apply overflow-hidden rounded-2xl border-2 border-ink bg-white;
+    box-shadow: 4px 4px 0 0 #161d38;
+  }
+  .data-table {
+    @apply w-full border-collapse text-left;
+  }
+  .data-table thead th {
+    @apply whitespace-nowrap bg-cream-dark/70 px-4 py-2.5 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink-faint;
+  }
+  .data-table tbody tr {
+    @apply border-t border-ink/[0.07] transition-colors;
+  }
+  .data-table tbody tr:hover {
+    @apply bg-cream-dark/40;
+  }
+  .data-table td {
+    @apply px-4 py-3 align-middle;
+  }
+
+  /* Segmented filter bar */
+  .seg {
+    @apply inline-flex flex-wrap items-center gap-1 rounded-full border-2 border-ink/10 bg-white p-1;
+  }
+  .seg-btn {
+    @apply rounded-full px-3 py-1.5 text-[11px] font-extrabold text-ink-soft transition-all duration-150;
+  }
+  .seg-btn:hover {
+    @apply bg-cream-dark/70 text-ink;
+  }
+  .seg-btn-active {
+    @apply bg-ink text-white hover:bg-ink hover:text-white;
+  }
 }
 
 /* Chunky playful scrollbar */
@@ -70,4 +195,39 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-ink/35;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* Stagger helper: set --i on children to offset the entrance */
+  .stagger > * {
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+}
+
+/* Respect the OS "reduce motion" setting everywhere */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
